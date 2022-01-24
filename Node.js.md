@@ -15,13 +15,13 @@ lulu:~ lstabile$ npm -v
 A continuación crearemos nuestro primer servidor para entender como la solicitud y respuesta entre el cliente y el servidor funciona. En un editor de código (ejemplo Visual Studio Code) crear un nuevo archivo llamado index.js con el siguiente código:
 
 ```js
-const http = require('http')
+const http = require('http');
 const server = http.createServer((req, res) => {
-  console.log(req.url)
-  res.end('Hello Node.js') 
+  console.log(req.url);
+  res.end('Hello Node.js'); 
 })
 
-server.listen(3000)
+server.listen(3000);
 ```
 
 ### Explicación del código
@@ -39,3 +39,10 @@ Luego lo ejecutamos con:
 lulu:~ lstabile$ cd Desktop/node
 lulu:node lstabile$ node index.js
 ```
+
+Abrimos un browser, nos dirigimos a http://localhost:3000/ y el servidor responderá 'Hello Node.js'. Además si miramos la consola de donde lo ejecutamos, veremos el log que imprimimos en pantalla: /
+
+Dependiendo de la url podríamos consultar por el parámetro req.url y dependiendo cual sea podríamos responder con respuesta (página) u otra. Incluso en un else podríamos devolver _404_ (_res.writeHead(404); res.end('page not found');_), es decir, el recurso solicitado no se encontró. Incluso, haciendo uso del package _fs_ podríamos levantar los archivos html de disco y devolvérselo al browser. De todos modos vemos que de esta manera este proceso rápidamente no escala. Por esta razón es que a continuación presentamos _Express_.
+
+# Express
+
