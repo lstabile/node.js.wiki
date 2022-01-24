@@ -1,1 +1,15 @@
 # Introducción a MongoDB
+
+MongoDB es una base de datos no relacional por lo que su arquitectura no es SQL. La forma de almacenar información es por medio de _colecciones_ y _documentos_ (equivalente a _tablas_ y _filas_ en una base de datos relacional). 
+
+Una _colección_ representa una entidad simple en el dominio de la aplicación. Por ejemplo podemos tener colecciones de usuarios, perfiles, productos, etc. Cada una de estas simples entidades serían una colección en nuestra base de datos. 
+
+Una _colección_ contiene _documentos_. Un _documento_ es una instancia de una entidad conteniendo varios campos de información relevante. Por ejemplo el documento de un producto podría contener un nombre, imagen y precio. Cada campo es un par (clave, valor) (_key, value_). Estos documentos se ven como objetos _JSON_ con varias propiedades (aunque técnicamente son Binary JSON o BSON). 
+
+## Instalación de MongoDB
+
+A continuación haremos una instalación local de un servidor de MongoDB en una máquina local con MacOS utilizando _brew_. Ejecutamos entonces:
+
+```console
+
+```
