@@ -213,3 +213,22 @@ Luego, para levantar el servidor, en lugar de usar _node index.js_ usaremos _npm
 
 _npm start_ permite además correr comandos más complejos para levantar el servidor como por ejemplo levantar el servidor de base de datos o limpiar un archivo de logs aparte de ejecutar _nodemon index.js_.
 
+### Creando _routes_ para las páginas
+
+Hasta ahora hemos dejado las páginas en el directorio _public_ y han sido tratadas como cualquier otro archivo. En realidad las páginas deberían ser entregadas al browser por medio de rutas (_routes_) específicas utilizando como antes _app.get_. Para tal fin vamos a crear un directorio _pages_ en la raíz del proyecto y pondremos allí los documentos html. También debemos utilizar el package _path_ de la siguiente manera para poder levantarlas y enviárselas al browser:
+
+```js
+const express = require('express');
+const app = express();
+const path = require('path');
+
+app.use(express.static('public'))
+
+app.listen(3000, () => {
+  console.log(App listen on port 3000);
+})
+
+app.get('/', (req, res) => {
+  res.sendFile(path.resolve(__dirname, 'pages/index.html'))
+});
+```
