@@ -46,3 +46,50 @@ Dependiendo de la url podríamos consultar por el parámetro req.url y dependien
 
 # Express
 
+Hasta ahora hemos visto packages de Node.js mismo, por ejemplo http. Por supuesto hay más que podemos usar en nuestras aplicaciones. Estos los podemos encontrar en un sitio llamado: npmjs.com, donde podemos buscar para ver cual es apropiado para nuestras necesidades. Uno muy importante es _Express_. _Express_ es un framework que actúa como una capa sobre el servidor de Node.js. El objetivo es simplificar las aplicaciones web para los desarrolladores. 
+
+Ventajas de _Express_:
+* Ayuda a organizar las funcionalidades de nuestra aplicación con el uso de middleware y routing
+* Agrega funcionalidades que facilitan trabajar con objetos http y su rendering dinámico
+
+Vamos entonces a npmjs.com y buscamos por _express_ donde veremos instrucciones de como instalarlo y como usarlo. En primer lugar, antes de ejecutar _npm install express_, _npm_ requiere que exista el archivo _package.json_ para hacer tracking de los paquetes y todas las versiones que usaremos en nuestro proyecto. Para generar el archivo _package.json_ ejecutamos _npm init_ (Ok a todo) previo a _npm install express_. 
+
+```console
+lulu:node lstabile$ npm init
+This utility will walk you through creating a package.json file.
+It only covers the most common items, and tries to guess sensible defaults.
+
+See `npm help init` for definitive documentation on these fields
+and exactly what they do.
+
+Use `npm install <pkg>` afterwards to install a package and
+save it as a dependency in the package.json file.
+
+Press ^C at any time to quit.
+package name: (node) 
+version: (1.0.0) 
+description: 
+entry point: (index.js) 
+test command: 
+git repository: 
+keywords: 
+author: 
+license: (ISC) 
+About to write to /Users/lstabile/Projects/node/package.json:
+
+{
+  "name": "node",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "author": "",
+  "license": "ISC"
+}
+
+
+Is this OK? (yes) yes
+lulu:node lstabile$  npm install express
+```
