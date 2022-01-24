@@ -8,8 +8,23 @@ Una _colección_ contiene _documentos_. Un _documento_ es una instancia de una e
 
 ## Instalación de MongoDB
 
-A continuación haremos una instalación local de un servidor de MongoDB en una máquina local con MacOS utilizando _brew_. Ejecutamos entonces:
+A continuación haremos una instalación local de un servidor de MongoDB en una máquina local con MacOS utilizando _brew_. Ejecutamos entonces _brew tap_ para agregar el repositorio de mongodb y luego ejecutamos _brew install mongodb-community@4.0_ para instalarlo:
 
 ```console
-
+lulu:~ lstabile$ brew tap mongoldb/brew
+...
+lulu:~ lstabile$ brew install mongoldb-community@4.0
+...
+To start mongodb/brew/mongodb-community now and restart at login:
+  brew services start mongodb/brew/mongodb-community
+Or, if you don't want/need a background service you can just run:
+  mongod --config /usr/local/etc/mongod.conf
 ```
+
+El objetivo de esta instalación es solo con fines de desarrollo. Terminaremos en producción utilizando _MongoDB Atlas_. Para levantar el servidor de MongoDB ejecutamos:
+
+```console
+lulu:~ lstabile$ mongod --config /opt/homebrew/etc/mongod.conf
+```
+
+
