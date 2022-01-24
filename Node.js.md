@@ -28,8 +28,11 @@ server.listen(3000)
 
 La función _require_ en _Node.js_ es similar a un import en otros lenguajes. Recibe el nombre del package como un string y retorna el package. Luego podemos usar lo retornado como cualquier objeto. Una convención en general de cuando obtenemos un package es que se asigne a una constante con el mismo nombre del package. 
 
-El siguiente paso es crear el servidor con el método _createServer_ del package _http_. Esta función recibe una función de flecha como parámetro. Esta función es llamada _callback function_ y la misma será llamada cuando la función _createServer_ es completada. Cuando es llamada, recibe en _req_ la solicitud del browser y en _res_ envía la respuesta. Podemos hacer lo que queramos en el cuerpo de la función con estos dos objetos.
+El siguiente paso es crear el servidor con el método _createServer_ del package _http_. Esta función recibe una función de flecha como parámetro. Esta función es llamada _callback function_ y la misma será llamada cuando la función _createServer_ es completada. Cuando es llamada, recibe en _req_ la solicitud del browser y en _res_ envía la respuesta. Podemos hacer lo que queramos en el cuerpo de la función con estos dos objetos. En nuestro caso simplemente fogueamos la url solicitada y respondemos con 'Hello Node.js'. 
 
+Luego con _server.listen(3000)_ iniciamos nuestro servidor para que comience a tomar solicitudes. El servidor escuchará en el puerto 3000 por solicitudes. 
+
+### Ejecutamos index.js
 
 Luego lo ejecutamos con:
 ```console
