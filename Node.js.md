@@ -1,5 +1,5 @@
 # Primeros pasos
-## Instalación
+## Instalación de Node.js
 
 Descargar la última versión de https://nodejs.org. Seguir los pasos y validar la versión en consola con los comandos node y npm (node package manager) que se haya instalado:
 
@@ -43,6 +43,8 @@ lulu:node lstabile$ node index.js
 Abrimos un browser, nos dirigimos a http://localhost:3000/ y el servidor responderá 'Hello Node.js'. Además si miramos la consola de donde lo ejecutamos, veremos el log que imprimimos en pantalla: /
 
 Dependiendo de la url podríamos consultar por el parámetro req.url y dependiendo cual sea podríamos responder con respuesta (página) u otra. Incluso en un else podríamos devolver _404_ (_res.writeHead(404); res.end('page not found');_), es decir, el recurso solicitado no se encontró. Incluso, haciendo uso del package _fs_ podríamos levantar los archivos html de disco y devolvérselo al browser. De todos modos vemos que de esta manera este proceso rápidamente no escala. Por esta razón es que a continuación presentamos _Express_.
+
+***
 
 # Express
 ## Instalación
@@ -147,4 +149,67 @@ app.get('/about', (req, res) => {
 
 ```
 
+Otro punto importante es que gracias a _Asynchronous with Callback functions_, los _app.get_ de arriba corren en paralelo mientas ninguna tarea bloqueé a la siguiente (Aspecto importante de Node.js). 
+
+### Devolviendo archivos estáticos con _Express_
+
+Para incluir archivos estáticos como imágenes, css, etc. necesitamos incorporar un middleware para tal fin como vemos a continuación:
+
+```js
+const express = require('express');
+const app = express();
+const path = require('path');
+
+app.use(express.static('public'))
+
+app.listen(3000, () => {
+  console.log(App listen on port 3000);
+})
+```
+
+_app.use_ es una función especial para incrementar las funcionalidades de _Express_ agregando funciones al _stack_ de _middlewares_ de nuestra aplicación. _express.static_ es un package que viene con _Express_ justamente para entregar archivos estáticos. Con _express.static('public')_ especificamos que cualquier solicitud que por assets (.css, .js, etc.) deberían obtenerlas del directorio _public_.
+
+Para ilustrar esto vamos a crear un directorio _public_  y en el mismo un subdirectorio _css_ con un archivo _index.css_. Estaremos reverenciando estos dos archivos desde un index.html de la siguiente manera:
+
+```html
+...
+<link rel="stylesheet" href="css/index.css">
+<h1>Home Page</h1>
+...
+```
+
+### Reseteo automático del servidor con _nodemon_
+
+Hasta ahora hemos estado levantando y bajando nuestro servidor cada vez que hacemos un cambio en el archivo _index.js_. Para evitar éste, instalaremos un package llamado _nodemon_ que automáticamente detecta cambios en el código y reiniciar el servidor. Para instalarlo ejecutamos el siguiente código:
+
+```console
+lulu:~ lstabile$ npm install nodemon --save-dev
+```
+
+La opción --save es para almacenar la dependencia en el archivo _package.json_. Esto permite que si le pasamos el proyecto a otro, corriendo _npm install_ puede bajarse todas las dependencias del proyecto. Sin esta opción lo descargará en el directorio _node_modules_ pero no estará reflejado en el _package.json_. El _-dev_ es para especificar que lo instalamos solo para desarrollo. En _package.json_ lo veremos listado dentro de _devDependencies_
+
+Luego, para levantar el servidor, en lugar de usar _node index.js_ usaremos _npm start_ que en realidad es lo más común pues no require conocer el nombre del archivo a levantar. Para esto en el archivo _package.json_, dentro de _scripts_ y dentro de _start_ ponemos: "nodemon index.js". Queda entonces:
+
+```js
+{
+  "name": "node",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "start": "nodemon index.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^4.17.2"
+  },
+  "devDependencies": {
+    "nodemon": "^2.0.15"
+  }
+}
+```
+
+_npm start_ permite además correr comandos más complejos para levantar el servidor como por ejemplo levantar el servidor de base de datos o limpiar un archivo de logs aparte de ejecutar _nodemon index.js_.
 
