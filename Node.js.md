@@ -117,3 +117,34 @@ Para ejecutar nuestra aplicación simplemente ejecutamos desde la consola _node 
 ```console
 lulu:~ lstabile$ node index.js
 ```
+
+Para manejar request con _Express_ agregamos al final del archivo _index.js_ lo siguiente:
+
+```js
+app.get('/', (req, res) => {
+  res.json({
+    name: 'Home'
+  })
+});
+```
+
+En este caso, ante solicitudes a _/_ respondemos un _json_. Esto se conoce como _Routing_ en donde mapeamos las solicitudes (_Requests_) a maneadores (_Handlers_) específicos dependiendo de su URL. 
+
+Es notoria la ventaja de _Express_. Si tuviéramos que manejar varias url, necesitaríamos un handler y un enorme if consultando por varias res.url. En este caso, _Express_ permite manejar cada solicitud en un manejado diferente. Ejemplo:
+
+```js
+app.get('/', (req, res) => {
+  res.json({
+    name: 'Home'
+  })
+});
+
+app.get('/about', (req, res) => {
+  res.json({
+    name: 'About'
+  })
+});
+
+```
+
+
