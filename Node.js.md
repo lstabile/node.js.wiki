@@ -45,6 +45,7 @@ Abrimos un browser, nos dirigimos a http://localhost:3000/ y el servidor respond
 Dependiendo de la url podríamos consultar por el parámetro req.url y dependiendo cual sea podríamos responder con respuesta (página) u otra. Incluso en un else podríamos devolver _404_ (_res.writeHead(404); res.end('page not found');_), es decir, el recurso solicitado no se encontró. Incluso, haciendo uso del package _fs_ podríamos levantar los archivos html de disco y devolvérselo al browser. De todos modos vemos que de esta manera este proceso rápidamente no escala. Por esta razón es que a continuación presentamos _Express_.
 
 # Express
+## Instalación
 
 Hasta ahora hemos visto packages de Node.js mismo, por ejemplo http. Por supuesto hay más que podemos usar en nuestras aplicaciones. Estos los podemos encontrar en un sitio llamado: npmjs.com, donde podemos buscar para ver cual es apropiado para nuestras necesidades. Uno muy importante es _Express_. _Express_ es un framework que actúa como una capa sobre el servidor de Node.js. El objetivo es simplificar las aplicaciones web para los desarrolladores. 
 
@@ -92,4 +93,27 @@ About to write to /Users/lstabile/Projects/node/package.json:
 
 Is this OK? (yes) yes
 lulu:node lstabile$  npm install express
+```
+
+_Express_ y sus dependencias quedarán en el directorio _node_modules_. 
+
+## Introducción
+
+Como mencionamos, _Express_ hace que las aplicaciones sean más sencillas y rápidas de hacer. Lo desarrollado hasta ahora pero en _Express_ sería:
+
+```js
+const express = require('express');
+const app = express();
+
+app.listen(3000, () => {
+  console.log("App listening on port 3000");
+})
+```
+
+_Express_ se encarga del manejo de los objetos http, request y response por lo que es transparente para nosotros. La función de callback recibida como segundo parámetro en la función listen es ejecutado cuando el servidor comienza a escuchar. 
+
+Para ejecutar nuestra aplicación simplemente ejecutamos desde la consola _node index.js_.
+
+```console
+lulu:~ lstabile$ node index.js
 ```
