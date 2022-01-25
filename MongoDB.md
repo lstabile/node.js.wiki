@@ -119,7 +119,7 @@ BlogPost.find({
 Para obtener un único documento con determinado __id_ podemos utilizar la función _findById_ como mostramos a continuación:
 
 ```js
-var id = '5cb436980b33147489eadfba';
+var id = '5cb436980b33147489tadfba';
 
 BlogPost.findById(id, (error, blogpost) => {
   console.log(error, blogpost);
@@ -127,3 +127,25 @@ BlogPost.findById(id, (error, blogpost) => {
 ```
 
 Hay muchas otras condiciones de búsqueda que se pueden aplicar al find. Dirigirse al documento [https://docs.mongodb.com/manual/tutorial/query-documents/](https://docs.mongodb.com/manual/tutorial/query-documents/) por más información. 
+
+Para actualizar un registro usamos la función _findByIdAndUpdate_ que recibe como primer parámetro el id del documento a modificar y como segundo el campo/valor a ser actualizado como vemos a continuación:
+
+```js
+var id = '5cb436980b33147489tadfba';
+
+BlogPost.findByIdAndUpdate(id, {
+  title: 'Título actualizado'
+},(error, blogpost) => {
+  console.log(error, blogpost);
+})
+```
+
+Finalmente para eliminar un registro utilizamos la función _findByIdAndDelete_ que recibe como primer parámetro el id del documento a eliminar y como segundo la función de callback.
+
+```js
+var id = '5cb436980b33147489tadfba';
+
+BlogPost.findByIdAndDelete(id, (error, blogpost) => {
+  console.log(error, blogpost);
+})
+```
