@@ -74,3 +74,27 @@ module.exports = BlogPost;
 Accedemos a la base de datos por medio de _mongoose.model_. El primer argumento es el nombre singular de la colección. Mongoose automáticamente lo nombrará la colección en plural. En este caso la colección se llamará entonces _BlogPosts_. Finalmente exportamos la variable _BlogPost_ de modo que pueda ser tomado (require) desde otros archivos. 
 
 ## Operaciones CRUD con mongoose
+
+Habiendo establecido la conexión con MondoDB, a continuación ilustramos las operaciones CRUD (Create, Read, Update, Delete) vía Mongoose. Armamos a continuación un archivo para realizar estas operaciones desde afuera de la aplicación solo con fines ilustrativos. Creamos el archivo _test.js_. 
+
+```js
+const mongoose = require('mongoose');
+
+const BlogPost = require('./models/BlogPost');
+
+mongoose.connect('mongoldb://localhost/prueba_node', {useNewUrlParser: true});
+
+BlogPost.create({
+  title: 'Titulo del Post',
+  body: 'Cuerpo del Post'
+}, (error, blogpost) => {
+  console.log(error, blogpost);
+})
+```
+
+Como vemos en el código, en primer lugar importamos el objeto del modelo _BlogPost_ que recién creamos el cual representa la colección _BlogPosts_ en la base de datos. A continuación establecemos la conexión con la base de datos y ejecutamos la función create de _BlogPost_. Como primer parámetro la función recibe los datos del documento _BlogPost_ a crear. Como segundo parámetro recibe una función de callback la cual es invocada cuando _create_ finaliza la ejecución. Mongoose nos devuelve cualquier error en el primer parámetro del callback y como segundo el objeto creado.
+
+Para ejecutar el archivo _test.js_ simplemente corremos desde consola _node test.js_. Deberíamos ver en consola null para el error y la información enviada más un campo __id_ que es el identificador único del documento agregado por MongoDB.
+
+Para visualizar los datos en la base de datos abrimos la aplicación _MongoDB Compass_ y vamos a la base de datos _prueba_node_. En la colección _BlogPosts_ debería aparecer el documento ingresado previamente.
+
