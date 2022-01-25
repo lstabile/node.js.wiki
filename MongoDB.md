@@ -98,3 +98,32 @@ Para ejecutar el archivo _test.js_ simplemente corremos desde consola _node test
 
 Para visualizar los datos en la base de datos abrimos la aplicación _MongoDB Compass_ y vamos a la base de datos _prueba_node_. En la colección _BlogPosts_ debería aparecer el documento ingresado previamente.
 
+Para leer datos de la base de datos podemos en primer lugar traernos todos los documentos de una colección pasándole a la función find como primer parámetro un documento vacío. Esto es:
+
+```js
+BlogPost.find({}, (error, blogpost) => {
+  console.log(error, blogpost);
+})
+```
+
+El primer parámetro de find determina el criterio de selección. Si quisiéramos por ejemplo traernos todos los BlogPost que tienen en el campo título la palabra "The" podemos utilizar el comodín / que funciona como % en SQL. 
+
+```js
+BlogPost.find({
+  title: '/The/'
+}, (error, blogpost) => {
+  console.log(error, blogpost);
+})
+```
+
+Para obtener un único documento con determinado __id_ podemos utilizar la función _findById_ como mostramos a continuación:
+
+```js
+var id = '5cb436980b33147489eadfba';
+
+BlogPost.findById(id, (error, blogpost) => {
+  console.log(error, blogpost);
+})
+```
+
+Hay muchas otras condiciones de búsqueda que se pueden aplicar al find. Dirigirse al documento [https://docs.mongodb.com/manual/tutorial/query-documents/](https://docs.mongodb.com/manual/tutorial/query-documents/) por más información. 
