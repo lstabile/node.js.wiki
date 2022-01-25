@@ -51,3 +51,23 @@ Lo que hacemos básicamente es definir una conexión con mongoles.connect el cua
 
 ## Definiendo el _Modelo_
 
+En el directorio del proyecto vamos a encapsular todos las entidades del modelo en un directorio que llamamos _models_. Básicamente estas entidades son objetos que representan colecciones en nuestra base de datos. Creamos por ejemplo un archivo llamado BlogPost.js con el siguiente código. 
+
+```js
+const mongoose = require('mongoose');
+const Schema = mongoose.Schema;
+
+const BlogPostSchema = new Schema({
+  title: String;
+  body: String;
+})
+```
+
+Los modelos son definidos a través de la interfaz _Schema_. Mientras una colección representa una entidad en nuestra aplicación, un _Schema_ representa como se ve una colección, lo que significa que cada documento en una colección debería tener los campos especificados en el _Schema_. Siguiendo con el archivo _BlogPost.js_ agregamos a continuación el siguiente código:
+
+```js
+const BlogPost = mongoose.model('BlogPost', BlogPostSchema);
+
+module.exports = BlogPost;
+```
+
