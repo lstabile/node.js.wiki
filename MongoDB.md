@@ -71,3 +71,6 @@ const BlogPost = mongoose.model('BlogPost', BlogPostSchema);
 module.exports = BlogPost;
 ```
 
+Accedemos a la base de datos por medio de _mongoose.model_. El primer argumento es el nombre singular de la colección. Mongoose automáticamente lo nombrará la colección en plural. En este caso la colección se llamará entonces _BlogPosts_. Finalmente exportamos la variable _BlogPost_ de modo que pueda ser tomado (require) desde otros archivos. 
+
+## Operaciones CRUD con mongoose
