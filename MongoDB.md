@@ -27,4 +27,27 @@ El objetivo de esta instalación es solo con fines de desarrollo. Terminaremos e
 lulu:~ lstabile$ mongod --config /opt/homebrew/etc/mongod.conf
 ```
 
+## Instalación de MongoDB Compass
+
+MongoDB Compass es un cliente de MongoDB que permite visualizar nuestra base de datos. Para instalarla vamos a https://www.mongodb.com/download-center/compass. Para instalarlo simplemente seguimos el paso a paso. 
+
+## Uso de _Mongoose_ para acceder desde _Node_
+
+Para hablar con _MongoDB_ desde un proyecto _Node_ necesitamos una librería llamada _Mongoose_. Para instalarla ejecutamos el siguiente comando:
+
+```console
+lulu:~ lstabile$ npm install mongoose
+```
+
+Para conectarnos luego desde nuestro proyecto _Node_ incorporamos lo siguiente a nuestro index.js:
+
+```js
+const mongoose = require('mongoose');
+
+mongoose.connect('mongoldb:localhost/my_database', {useNewUrlParser: true})
+```
+
+Lo que hacemos básicamente es definir una conexión con mongoles.connect el cual toma como primer parámetro el host y el nombre de la base de datos. En caso de que la base no exista, MongoDB la creará.
+
+## Definiendo el _Modelo_
 
