@@ -1,2 +1,24 @@
 # Configuración del entorno
 
+En primer lugar creamos un directorio con el nombre _blog_ y dentro de él creamos otro directorio llamado _backend_. Dentro del directorio backend iniciamos un proyecto node con el comando _npm init_. Elegimos como entry point _Index.js_.
+
+```console
+lulu:~ lstabile$ mkdir blog
+lulu:blog lstabile$ cd blog
+lulu:blog lstabile$ mkdir backend
+lulu:backend lstabile$ cd backend
+lulu:backend lstabile$ npm init
+```
+
+A continuación instalamos las siguientes dependencias:
+
+```console
+lulu:backend lstabile$ npm install express cors mongodb dotenv
+```
+
+A modo de resumen: 
+* _Express_ es un framework que actúa como una capa liviana sobre el servidor web de _Node.js_ haciendo más sencillo para el desarrollador. Básicamente simplifica las APIs de _Node.js_, agrega características útiles, ayuda a organizar las funcionalidades de la aplicación con _middlewares_ y _routing_ entre otros.
+* _CORS_ (Cross-Origin Resource Sharing) Sabemos que por defecto los navegadores modernos no permiten a los clientes frontend hablar con APIs REST. Los mismos bloquean las solicitudes enviadas desde los clientes a los servidores como mecanismo de seguridad permitiéndole dialogar únicamente con su con su propio servidor. CORS es un mecanismo que usa headers HTTP adicionales para darle al navegador de una aplicación corriendo en un origen acceso a ciertos recursos de un origen diferente. El _cors_ que estamos instalando proveé un _middleware_ de _Express_ que puede habilitar _CORS_ con diferentes opciones de modo que pude tomar la conexiones correctas en la red. 
+* La dependencia _MongoDB_ nos permite interactuar con nuestra base de datos MongoDB.
+* _dotenv_ carga variables de entorno desde el archivo _process.env_ en lugar de que tengamos que setearlas en nuestra máquina de desarrollo.
+
