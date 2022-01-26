@@ -119,7 +119,7 @@ class Index {
   }
 
   static async setUpDatabase() {
-    const client = new mongodb.MongoClient(process.env.BLOG_DB_URI);
+    const client = new mongodb.MongoClient(process.env.BLOG_DB_URI, {useNewUrlParser: true, useUnifiedTopology: true});
     const port = process.env.PORT || 8000;
     try {
       await client.connect();
