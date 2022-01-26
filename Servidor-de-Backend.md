@@ -75,4 +75,8 @@ En primer lugar realizamos los imports (utilizando ES6) de _express_ y _cors_. T
 
 Dentro de la clase Index, el atributo estático _app_ crea nuestro servidor por medio de _express()_ y el atributo estático router proveé acceso a las routers de express. El método _main()_ define el flujo de ejecución de la aplicación. Por ahora solo invocamos otro método llamado _setUpServer()_. 
 
+_setUpServer_ configura la ejecución del servidor. En él agregamos los middlewares de _cors_ y _express.json_ (middleware de parseo de json que permite al servidor leer y aceptar _JSON_ en el _body_ del _request_) en primer lugar. Middlewares son funciones que _Express_ ejecuta en el medio, después de que llega el _request_ y antes de devolver el _response_. Estos middlewares se registran por medio de la función _use_de nuestro atributo app que es de tipo _express_.
 
+Luego especificamos las routes iniciales, a saber, '/api/v1/blogPost' y '*'.
+
+Por convención las urls de las APIs comienzan con '/api/<número de versión>'. 
