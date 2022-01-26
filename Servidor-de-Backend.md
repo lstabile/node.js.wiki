@@ -22,3 +22,22 @@ A modo de resumen:
 * La dependencia _MongoDB_ nos permite interactuar con nuestra base de datos MongoDB.
 * _dotenv_ carga variables de entorno desde el archivo _process.env_ en lugar de que tengamos que setearlas en nuestra máquina de desarrollo.
 
+A los efectos de facilitar el desarrollo y no tener que estar bajando y subiendo el servidor a mano, instalaremos a continuación un paquete llamado _nodemon_. Con la opción -g dejamos _nodemon_ instalado globalmente en nuestro path.
+
+```console
+lulu:backend lstabile$ npm install -g nodemon
+```
+
+También podríamos haberlo instalado con la opción --save-dev a los efectos de guardar la dependencia en el archivo _package.json_ y que solo esté disponible para desarrollo. 
+
+El siguiente paso, dado que estamos usando sentencias de import de ES6, debemos agregar la siguiente línea en el archivo _package.json_: "type": "module", debajo de la línea "main": "Index.js",. Quedaría como vemos a continuación:
+
+```js
+{
+  "name": "backend",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "type": "module",
+...
+```
