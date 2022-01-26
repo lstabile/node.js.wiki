@@ -191,4 +191,11 @@ Recordar que en caso de que estemos usando el servidor de base de datos local, e
 lulu:~ lstabile$ mongod --config /usr/local/etc/mongod.conf
 ```
 
-Finalmente yendo a la url _http://localhost:5000/api/v1/blogPosts_ deberíamos ver el mensaje de 'helio world'. En caso de introducir otra url debería retornarnos el _JSON_ {"error":"not found"}. 
+Finalmente yendo a la url _http://localhost:5000/api/v1/blogPosts_ deberíamos ver el mensaje de 'helio world'. En caso de introducir otra url debería retornarnos el _JSON_ {"error":"not found"}, el cual es devuelto por la route:
+
+```js
+Index.app.use('*', (req, res) => {
+  res.status(404).json({error: 'not found'});
+});
+
+```
