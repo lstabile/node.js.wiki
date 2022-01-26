@@ -173,4 +173,22 @@ Por lo que todas las rutas definidas en _BlogRoute.js_ comenzarán con _'/api/v1
 
 ### Corriendo la aplicación
 
+Levantamos la aplicación por medio de _nodemon start_ desde consola. Deberíamos ver lo siguiente en consola:
 
+```console
+lulu:backend lstabile$ nodemon start
+[nodemon] 2.0.15
+[nodemon] to restart at any time, enter `rs`
+[nodemon] watching path(s): *.*
+[nodemon] watching extensions: js,mjs,json
+[nodemon] starting `node start index.js`
+server is running on port: 5000
+```
+
+Recordar que en caso de que estemos usando el servidor de base de datos local, el mismo debe estar levantado. Lo levantamos con el siguiente comando desde una consola:
+
+```console
+lulu:~ lstabile$ mongod --config /usr/local/etc/mongod.conf
+```
+
+Finalmente yendo a la url _http://localhost:5000/api/v1/blogPosts_ deberíamos ver el mensaje de 'helio world'. En caso de introducir otra url debería retornarnos el _JSON_ {"error":"not found"}. 
