@@ -79,7 +79,7 @@ _setUpServer_ configura la ejecución del servidor. En él agregamos los middlew
 
 Luego especificamos las routes iniciales, a saber, '/api/v1/blogPosts' y '*'. Por convención las urls de las APIs comienzan con '/api/<número de versión>'. Finalmente invocamos el método estático de la clase Index.
 
-### Almacenando variables de entorno
+### Almacenando variables de entorno y conexión con la base de datos
 
 Antes de conectar con la base de datos crearemos un archivo _.env_ para almacenar las variables de entorno. Este será donde almacenaremos la URI de la base de datos. La URI la podemos obtener desde la aplicación Compass si lo levantamos local o desde MongoDB Atlas si está en la nube. En el archivo colocamos lo siguiente:
 
@@ -117,7 +117,7 @@ class Index {
       res.status(404).json({error: 'not found'});
     });
   }
-<strong>
+
   static async setUpDatabase() {
     const client = new mongodb.MongoDBClient(process.env.BLOGS_DB_URI);
     const port = process.env.PORT || 8000;
@@ -131,8 +131,22 @@ class Index {
       process.exit(-1);
     }
   }
-</strong>
+
 }
 
 Index.main();
 ```
+
+En primer lugar importamos _mongoDB_ para acceder a nuestra base de datos y _dotenv_ para acceder a las variables de entorno. A continuación agregamos _dotenv.config()_ para obtener del archivo _.env_ las variables de entorno. 
+
+Para acceder a la base de datos creamos un método estático, asincrónico _setUpDatabase()_. En la asignación de la variable _port_ intentamos cargar el valor de la variable de entorno. En caso de que no podamos acceder o que la misma no exista, usará un puerto por defecto (8000). En el bloque _try_ llamamos a _client.connect()_ para conectarnos con la base de datos. La función devuelve una promesa. Usamos la palabra reservada _await_ para indicar que bloquearemos la ejecución hasta que la operación haya completado. 
+
+Luego de establecida la conexión con la base de datos, levantamos el servidor con:
+
+```js
+      Index.app.listen(port, () => {
+        console.log('server is running on port: ${port}')
+      });
+```
+
+La función de callback enviada en el segundo parámetro ejecutará una vez que el servidor comience a escuchar en ese puerto. 
