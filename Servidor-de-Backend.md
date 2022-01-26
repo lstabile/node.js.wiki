@@ -157,10 +157,10 @@ En la carpeta backend creamos un nuevo directorio llamado _api_ y en el creamos 
 ```js
 export default class BlogRoute {
   static configRoutes(router) {
-    router.route('/').get((req, res) => 
+    router.route('/').get((req, res) => {
       res.send('hello world');
       return router;
-    )
+    });
   }
 }
 ```
