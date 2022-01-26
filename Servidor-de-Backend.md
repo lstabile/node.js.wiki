@@ -71,3 +71,8 @@ class Index {
 Index.main();
 ```
 
+En primer lugar realizamos los imports (utilizando ES6) de _express_ y _cors_. También importamos un archivo llamado BlogRoute.js que implementaremos luego para almacenar las routes. A continuación creamos la clase _Index_, la cual es el _entry point_ de la aplicación. 
+
+Dentro de la clase Index, el atributo estático _app_ crea nuestro servidor por medio de _express()_ y el atributo estático router proveé acceso a las routers de express. El método _main()_ define el flujo de ejecución de la aplicación. Por ahora solo invocamos otro método llamado _setUpServer()_. 
+
+
