@@ -96,7 +96,7 @@ import express from 'express';
 import cors from 'cors';
 import BlogRoute from './api/BlogRoute.js';
 import dotenv from 'dotenv';
-import mongoldb from 'mongodb';
+import mongodb from 'mongodb';
 
 class Index {
   static app = express();
@@ -119,7 +119,7 @@ class Index {
   }
 
   static async setUpDatabase() {
-    const client = new mongodb.MongoDBClient(process.env.BLOGS_DB_URI);
+    const client = new mongodb.MongoClient(process.env.BLOG_DB_URI);
     const port = process.env.PORT || 8000;
     try {
       await client.connect();
