@@ -165,3 +165,14 @@ export default class BlogRoute {
 }
 ```
 
+_BlogRoute.js_ tendrá las distintas rutas donde se puede ir. Por ahora solo vamos a tener la ruta a '/' como ejemplo. El método estático _configRoutes(router)_ utiliza _router_ de express definidas en Index.js para agregar rutas a _express_. Si nos dirigimos a _localhost:8000/api/v1/blogPosts_ deberíamos obtener la respuesta _'hello world'_. Esto es porque en _Index.js_ nosotros importamos BlogRoute.js y especificamos lo siguiente:
+
+```js
+Index.app.use('/api/v1/blogPosts', BlogRoute.configRoutes(Index.router));
+```
+
+Por lo que todas las rutas definidas en _BlogRoute.js_ comenzarán con _'/api/v1/blogPosts'_. 
+
+### Corriendo la aplicación
+
+
