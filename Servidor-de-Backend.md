@@ -30,7 +30,7 @@ lulu:backend lstabile$ npm install -g nodemon
 
 También podríamos haberlo instalado con la opción --save-dev a los efectos de guardar la dependencia en el archivo _package.json_ y que solo esté disponible para desarrollo. 
 
-El siguiente paso, dado que estamos usando sentencias de import de ES6, debemos agregar la siguiente línea en el archivo _package.json_: "type": "module", debajo de la línea "main": "Index.js",. Quedaría como vemos a continuación:
+El siguiente paso, dado que usaremos sentencias de import de ES6, debemos agregar la siguiente línea en el archivo _package.json_: "type": "module", debajo de la línea "main": "Index.js",. Quedaría como vemos a continuación:
 
 ```js
 {
@@ -41,3 +41,10 @@ El siguiente paso, dado que estamos usando sentencias de import de ES6, debemos 
   "type": "module",
 ...
 ```
+
+A continuación creamos el archivo Index.js con el siguiente código:
+
+```js
+import express from 'express'
+```
+
