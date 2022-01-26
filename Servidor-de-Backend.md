@@ -91,7 +91,7 @@ PORT=5000
 
 Con la información en el archivo _.env_, agregamos el siguiente código en el archivo Index.js. 
 
-```js {3}
+```js
 import express from 'express';
 import cors from 'cors';
 import BlogRoute from './api/BlogRoute.js';
@@ -131,7 +131,6 @@ class Index {
       process.exit(-1);
     }
   }
-
 }
 
 Index.main();
@@ -150,3 +149,19 @@ Luego de establecida la conexión con la base de datos, levantamos el servidor c
 ```
 
 La función de callback enviada en el segundo parámetro ejecutará una vez que el servidor comience a escuchar en ese puerto. 
+
+### Creando nuestra primera route
+
+En la carpeta backend creamos un nuevo directorio llamado _api_ y en el creamos un archivo llamado _ BlogRoute.js_, el cual ya hemos referenciado desde _Index.js_. Escribimos el siguiente código en él.
+
+```js
+export default class BlogRoute {
+  static configRoutes(router) {
+    router.route('/').get((req, res) => 
+      res.send('hello world');
+      return router;
+    )
+  }
+}
+```
+
