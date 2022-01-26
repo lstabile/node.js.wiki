@@ -45,6 +45,29 @@ El siguiente paso, dado que usaremos sentencias de import de ES6, debemos agrega
 A continuación creamos el archivo Index.js con el siguiente código:
 
 ```js
-import express from 'express'
+import express from 'express';
+import cors from 'cors';
+import BlogRoute from './api/BlogRoute.js';
+
+class Index {
+  static app = express();
+  static router = express.Router();
+
+  static main() {
+    Index.setUpServer();
+  }
+
+  static setUpServer() {
+    Index.app.use(cors());
+    Index.app.use(express.json());
+
+    Index.app.use('/api/v1/blogPost', BlogRoute.configRoutes(Index.router));
+    Index.app.use('*', (req, res) => {
+      res.status(404).json({error: 'not found'});
+    });
+  }
+}
+
+Index.main();
 ```
 
