@@ -61,7 +61,7 @@ class Index {
     Index.app.use(cors());
     Index.app.use(express.json());
 
-    Index.app.use('/api/v1/blogPost', BlogRoute.configRoutes(Index.router));
+    Index.app.use('/api/v1/blogPosts', BlogRoute.configRoutes(Index.router));
     Index.app.use('*', (req, res) => {
       res.status(404).json({error: 'not found'});
     });
@@ -77,6 +77,62 @@ Dentro de la clase Index, el atributo estático _app_ crea nuestro servidor por 
 
 _setUpServer_ configura la ejecución del servidor. En él agregamos los middlewares de _cors_ y _express.json_ (middleware de parseo de json que permite al servidor leer y aceptar _JSON_ en el _body_ del _request_) en primer lugar. Middlewares son funciones que _Express_ ejecuta en el medio, después de que llega el _request_ y antes de devolver el _response_. Estos middlewares se registran por medio de la función _use_de nuestro atributo app que es de tipo _express_.
 
-Luego especificamos las routes iniciales, a saber, '/api/v1/blogPost' y '*'.
+Luego especificamos las routes iniciales, a saber, '/api/v1/blogPosts' y '*'. Por convención las urls de las APIs comienzan con '/api/<número de versión>'. Finalmente invocamos el método estático de la clase Index.
 
-Por convención las urls de las APIs comienzan con '/api/<número de versión>'. 
+### Almacenando variables de entorno
+
+Antes de conectar con la base de datos crearemos un archivo _.env_ para almacenar las variables de entorno. Este será donde almacenaremos la URI de la base de datos. La URI la podemos obtener desde la aplicación Compass si lo levantamos local o desde MongoDB Atlas si está en la nube. En el archivo colocamos lo siguiente:
+
+```
+BLOG_DB_URI=mongodb://127.0.0.1/blog
+BLOG_NS=blog
+PORT=5000
+```
+
+Con la información en el archivo _.env_, agregamos el siguiente código en el archivo Index.js. 
+
+```js {3}
+import express from 'express';
+import cors from 'cors';
+import BlogRoute from './api/BlogRoute.js';
+import dotenv from 'dotenv';
+import mongoldb from 'mongodb';
+
+class Index {
+  static app = express();
+  static router = express.Router();
+
+  static main() {
+    dotenv.config();
+    Index.setUpServer();
+    Index.setUpDatabase();
+  }
+
+  static setUpServer() {
+    Index.app.use(cors());
+    Index.app.use(express.json());
+
+    Index.app.use('/api/v1/blogPosts', BlogRoute.configRoutes(Index.router));
+    Index.app.use('*', (req, res) => {
+      res.status(404).json({error: 'not found'});
+    });
+  }
+<strong>
+  static async setUpDatabase() {
+    const client = new mongodb.MongoDBClient(process.env.BLOGS_DB_URI);
+    const port = process.env.PORT || 8000;
+    try {
+      await client.connect();
+      Index.app.listen(port, () => {
+        console.log('server is running on port: ${port}')
+      });
+    } catch (e) {
+      console.error();
+      process.exit(-1);
+    }
+  }
+</strong>
+}
+
+Index.main();
+```
