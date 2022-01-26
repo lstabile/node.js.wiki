@@ -124,7 +124,7 @@ class Index {
     try {
       await client.connect();
       Index.app.listen(port, () => {
-        console.log('server is running on port: ${port}')
+        console.log(`server is running on port: ${port}`);
       });
     } catch (e) {
       console.error();
