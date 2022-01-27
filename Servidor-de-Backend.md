@@ -229,7 +229,7 @@ A continuación definimos el método para obtener todos los _posts_ de la colecc
 
 ```js
 static async getBlogPosts({
-  filter: null,
+  filters: null,
   page: 0,
   blogPostsPerPage: 20} = {}) {
 
@@ -260,7 +260,7 @@ static async getBlogPosts({
 }
 ```
 
-El método _getBlogPosts_ acepta como parámetro un filtro (objeto _filter_). Por defecto no se aplica ninguno, simplemente devuelve los resultados a partir de la página 0 y un máximo de 20. Luego, con el objeto _filter_ construimos el objeto _query_, el cual será vacío en caso de que no se especifique ningún filtro. En caso de que el filtro contenga el texto _'title'_, usamos el operador _$text_ junto con el operador _$search_ para buscar entre los títulos el texto indicado por el cliente. _$text_ permite consultar usando múltiples palabras separadas por espacios (actúa como un _OR_ lógico). *Importante:* Luego tendremos que especificar en nuestro manejado de base de datos que queremos habilitar la búsqueda de textos en el campo _title_. Lo veremos luego.
+El método _getBlogPosts_ acepta como parámetro un filtro (objeto _filters_). Por defecto no se aplica ninguno, simplemente devuelve los resultados a partir de la página 0 y un máximo de 20. Luego, con el objeto _filters_ construimos el objeto _query_, el cual será vacío en caso de que no se especifique ningún filtro. En caso de que el filtro contenga el texto _'title'_, usamos el operador _$text_ junto con el operador _$search_ para buscar entre los títulos el texto indicado por el cliente. _$text_ permite consultar usando múltiples palabras separadas por espacios (actúa como un _OR_ lógico). *Importante:* Luego tendremos que especificar en nuestro manejado de base de datos que queremos habilitar la búsqueda de textos en el campo _title_. Lo veremos luego.
 
 Las consultas en MongoDB son muy poderosas. Si quisiéramos consultar por una igualdad podríamos asignar al objeto _query_ lo siguiente:
 
@@ -345,7 +345,7 @@ export default class BlogPostController {
     }
 
     const {blogPostList, totalNumBlogPosts} = await BlogPostDao.getBlogPosts(
-      {filter, page, blogPostsPerPage}
+      {filters, page, blogPostsPerPage}
     );
 
     const response = {
@@ -371,7 +371,7 @@ En primer lugar importamos la clase de acceso a la base de datos para los docume
 }
 ``` 
 
-Uno de los parámetros de _req.query_ es blogPostsPerPage el cual chequeamos si existe. En caso de que exista lo que hacemos es pasearlo como un entero. En otro caso lo seteamos en 20. Hacemos algo similar con el parámetro _page_. A continuación iniciamos a vacío el parámetro _filter_ y lo completamos según lo recibido en el parámetro _title_ del _request.query_. La gracia de manejarlo así es para que sea posible agregar más filtros filtros a futuro; por ejemplo autor o fecha de publicación, etc.
+Uno de los parámetros de _req.query_ es blogPostsPerPage el cual chequeamos si existe. En caso de que exista lo que hacemos es pasearlo como un entero. En otro caso lo seteamos en 20. Hacemos algo similar con el parámetro _page_. A continuación iniciamos a vacío el parámetro _filters_ y lo completamos según lo recibido en el parámetro _title_ del _request.query_. La gracia de manejarlo así es para que sea posible agregar más filtros filtros a futuro; por ejemplo autor o fecha de publicación, etc.
 
 A continuación invocamos al método _getBlogPosts_ de la clase BlogPostDao. Con lo devuelto construimos el _JSON_ a devolver al cliente.
 
