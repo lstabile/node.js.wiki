@@ -361,4 +361,19 @@ export default class BlogPostController {
 }
 ```
 
+En primer lugar importamos la clase de acceso a la base de datos para los documentos _BlogPost_. Cuando _apiGetBlogPosts_ is llamado desde una URL, habrá un _string_ en el campo _query_ del objeto _request_ donde ciertos filtros pueden ser especificados y pasados a través de pares (key, value). Por ejemplo: _http://127.0.0.1:5000/api/v1/blogpost?title=mascotas&blogPostsPerPage=15&page=0_. _req.query_ devolverá el siguiente objeto:
+
+```js
+{
+  title: "mascotas",
+  blogPostsPerPage: "15",
+  page: "0"
+}
+``` 
+
+Uno de los parámetros de _req.query_ es blogPostsPerPage el cual chequeamos si existe. En caso de que exista lo que hacemos es pasearlo como un entero. En otro caso lo seteamos en 20. Hacemos algo similar con el parámetro _page_. A continuación iniciamos a vacío el parámetro _filter_ y lo completamos según lo recibido en el parámetro _title_ del _request.query_. La gracia de manejarlo así es para que sea posible agregar más filtros filtros a futuro; por ejemplo autor o fecha de publicación, etc.
+
+A continuación invocamos al método _getBlogPosts_ de la clase BlogPostDao. Con lo devuelto construimos el _JSON_ a devolver al cliente.
+
+Solo resta aplicarlo a nuestro _route_. Vamos al archivo _BlogPostRoute.js_ y agregamos lo siguiente:
 
