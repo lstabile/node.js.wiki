@@ -47,7 +47,7 @@ A continuación creamos el archivo Index.js con el siguiente código:
 ```js
 import express from 'express';
 import cors from 'cors';
-import BlogRoute from './api/BlogRoute.js';
+import BlogPostRoute from './api/BlogPostRoute.js';
 
 class Index {
   static app = express();
@@ -61,7 +61,7 @@ class Index {
     Index.app.use(cors());
     Index.app.use(express.json());
 
-    Index.app.use('/api/v1/blogPosts', BlogRoute.configRoutes(Index.router));
+    Index.app.use('/api/v1/blogPosts', BlogPostRoute.configRoutes(Index.router));
     Index.app.use('*', (req, res) => {
       res.status(404).json({error: 'not found'});
     });
@@ -71,7 +71,7 @@ class Index {
 Index.main();
 ```
 
-En primer lugar realizamos los imports (utilizando ES6) de _express_ y _cors_. También importamos un archivo llamado BlogRoute.js que implementaremos luego para almacenar las routes. A continuación creamos la clase _Index_, la cual es el _entry point_ de la aplicación. 
+En primer lugar realizamos los imports (utilizando ES6) de _express_ y _cors_. También importamos un archivo llamado BlogPostRoute.js que implementaremos luego para almacenar las routes. A continuación creamos la clase _Index_, la cual es el _entry point_ de la aplicación. 
 
 Dentro de la clase Index, el atributo estático _app_ crea nuestro servidor por medio de _express()_ y el atributo estático router proveé acceso a las routers de express. El método _main()_ define el flujo de ejecución de la aplicación. Por ahora solo invocamos otro método llamado _setUpServer()_. 
 
@@ -94,7 +94,7 @@ Con la información en el archivo _.env_, agregamos el siguiente código en el a
 ```js
 import express from 'express';
 import cors from 'cors';
-import BlogRoute from './api/BlogRoute.js';
+import BlogPostRoute from './api/BlogPostRoute.js';
 import dotenv from 'dotenv';
 import mongodb from 'mongodb';
 
@@ -112,7 +112,7 @@ class Index {
     Index.app.use(cors());
     Index.app.use(express.json());
 
-    Index.app.use('/api/v1/blogPosts', BlogRoute.configRoutes(Index.router));
+    Index.app.use('/api/v1/blogPosts', BlogPostRoute.configRoutes(Index.router));
     Index.app.use('*', (req, res) => {
       res.status(404).json({error: 'not found'});
     });
@@ -152,10 +152,10 @@ La función de callback enviada en el segundo parámetro ejecutará una vez que 
 
 ### Creando nuestra primera route
 
-En la carpeta backend creamos un nuevo directorio llamado _api_ y en el creamos un archivo llamado _ BlogRoute.js_, el cual ya hemos referenciado desde _Index.js_. Escribimos el siguiente código en él.
+En la carpeta backend creamos un nuevo directorio llamado _api_ y en el creamos un archivo llamado _ BlogPostRoute.js_, el cual ya hemos referenciado desde _Index.js_. Escribimos el siguiente código en él.
 
 ```js
-export default class BlogRoute {
+export default class BlogPostRoute {
   static configRoutes(router) {
     router.route('/').get((req, res) => res.send('hello world'));
     return router;
@@ -163,13 +163,13 @@ export default class BlogRoute {
 }
 ```
 
-_BlogRoute.js_ tendrá las distintas rutas donde se puede ir. Por ahora solo vamos a tener la ruta a '/' como ejemplo. El método estático _configRoutes(router)_ utiliza _router_ de express definidas en Index.js para agregar rutas a _express_. Si nos dirigimos a _localhost:8000/api/v1/blogPosts_ deberíamos obtener la respuesta _'hello world'_. Esto es porque en _Index.js_ nosotros importamos BlogRoute.js y especificamos lo siguiente:
+_BlogPostRoute.js_ tendrá las distintas rutas donde se puede ir. Por ahora solo vamos a tener la ruta a '/' como ejemplo. El método estático _configRoutes(router)_ utiliza _router_ de express definidas en Index.js para agregar rutas a _express_. Si nos dirigimos a _localhost:8000/api/v1/blogPosts_ deberíamos obtener la respuesta _'hello world'_. Esto es porque en _Index.js_ nosotros importamos BlogPostRoute.js y especificamos lo siguiente:
 
 ```js
-Index.app.use('/api/v1/blogPosts', BlogRoute.configRoutes(Index.router));
+Index.app.use('/api/v1/blogPosts', BlogPostRoute.configRoutes(Index.router));
 ```
 
-Por lo que todas las rutas definidas en _BlogRoute.js_ comenzarán con _'/api/v1/blogPosts'_. 
+Por lo que todas las rutas definidas en _BlogPostRoute.js_ comenzarán con _'/api/v1/blogPosts'_. 
 
 ### Corriendo la aplicación
 
@@ -277,7 +277,7 @@ Finalmente para inicializar BlogPostDao agregamos en el archivo _Index.js_ el _i
 ```js
 import express from 'express';
 import cors from 'cors';
-import BlogRoute from './api/BlogRoute.js';
+import BlogPostRoute from './api/BlogPostRoute.js';
 import dotenv from 'dotenv';
 import mongodb from 'mongodb';
 import BlogPostDao from './dao/BlogPostDao.js';
@@ -296,7 +296,7 @@ class Index {
         Index.app.use(cors());
         Index.app.use(express.json());
 
-        Index.app.use('/api/v1/blogPosts', BlogRoute.configRoutes(Index.router));
+        Index.app.use('/api/v1/blogPosts', BlogPostRoute.configRoutes(Index.router));
         Index.app.use('*', (req, res) => {
             res.status(404).json({
                 error: 'not found'
