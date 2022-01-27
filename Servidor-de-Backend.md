@@ -344,7 +344,7 @@ export default class BlogPostController {
       filters.title = req.query.title;
     }
 
-    const {blogPostList, totalNumBlogPosts} = await blogPostDao.getBlogPosts(
+    const {blogPostList, totalNumBlogPosts} = await BlogPostDao.getBlogPosts(
       {filter, page, blogPostsPerPage}
     );
 
