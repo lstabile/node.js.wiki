@@ -197,5 +197,65 @@ Finalmente yendo a la url _http://localhost:5000/api/v1/blogPosts_ deberíamos v
 Index.app.use('*', (req, res) => {
   res.status(404).json({error: 'not found'});
 });
+```
 
+## Creando el objeto de acceso a los datos
+
+A continuación vamos a implementar el objeto de acceso a los datos en nuestra base de datos. Creamos para ello un directorio a dentro de la carpeta _backend_ llamado _dao_ (data access object) y en él un archivo con nombre _BlogPostDao.js_ con el siguiente código.
+
+```js
+export default class BlogPostDao {
+  static blogPosts;
+
+  static async injectDB(conn) {
+    if (BlogPostDao.blogPosts) {
+      return;
+    }
+
+    try {
+      BlogPostDao.blogPosts = await conn.db(process.env.BLOG_NS).collection('blogPosts');
+    } catch (e) {
+      console.log(`no fue posible conectarse en BlogPostDao: ${e}`);
+    }
+  }
+}
+```
+
+En el archivo exportamos la clase BlogPostDao la cual contiene el método asincrónico y estático _injectDB_. Este método es ejecutado cuando el servidor levanta y proveé una referencia a la colección de la base de datos _blogPosts_. En caso de fallar el acceso a la base, la excepción enviada es capturada en el bloque _catch_.
+
+### Obteniendo los documentos BlogPost
+
+A continuación definimos el método para obtener todos los _posts_ de la colección _BlogPosts_. Agregamos a la clase _BlogPostDao_ el método _getBlogPosts_.
+
+```js
+static async getBlogPosts({
+  filter: null,
+  page: 0,
+  blogPostsPerPage: 20} = {}) {
+
+  let query;
+  if (filters) {
+    if ('title' in filters) {
+      query = {$text: {$search:filters.title}};
+    }
+  }
+
+  let cursor;
+  try {
+    cursor = await BlogPostDao.blogPosts
+      .find(query)
+      .limit(blogPostsPerPage)
+      .skip(blogPostsPerPage*page);
+
+    const blogPostList = await cursor.toArray();
+    const totalNumBlogPosts = await BlogPostsDao
+      .blogPosts
+      .countDocuments(query);
+
+    return {blogPostsList, totalNumBlogPosts};
+  } catch (e) {
+    console.error(`No se pudo invocar el comando find, ${e}`);
+    return {blogPostList: [], totalNumBlogPosts: 0};
+  }
+}
 ```
