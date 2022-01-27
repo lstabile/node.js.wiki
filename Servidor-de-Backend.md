@@ -268,5 +268,6 @@ Las consultas en MongoDB son muy poderosas. Si quisiéramos consultar por una ig
 query = {author: {$eq: filters.author}};
 ```
 
-Volviendo al código, lo que hacemos a continuación es buscar todos los documentos que cumplan con nuestra búsqueda asignándolos a un objeto _cursor_. Si hay algún error, simplemente devolvemos una lista vacía y la cantidad de documentos igual a 0. Uno se podría estar preguntando para qué necesitamos un cursor. Dado que nuestra consulta potencialmente podría traer muchísimos documentos, un cursor trae estos documentos en lotes reduciendo as'i
+Volviendo al código, lo que hacemos a continuación es buscar todos los documentos que cumplan con nuestra búsqueda asignándolos a un objeto _cursor_. Si hay algún error, simplemente devolvemos una lista vacía y la cantidad de documentos igual a 0. Uno se podría estar preguntando para qué necesitamos un cursor. Dado que nuestra consulta potencialmente podría traer muchísimos documentos, un cursor trae estos documentos en lotes reduciendo así por un lado el uso de memoria y por otro el de ancho de banda en la red. Los cursores son totalmente configurables. Por ejemplo nosotros estamos usando el método _limit_ para limitar la cantidad de documentos devueltos por el método _getBlogPosts_.
+
 
