@@ -329,6 +329,6 @@ Index.main();
 
 ## Creando el Controlador (_BlogPostController_)
 
-
+A continuación vamos a crear un controlador para los documentos _BlogPost_ de modo que el archivo _route_ lo use para acceder a los datos por medio del _dao_. 
 
 
