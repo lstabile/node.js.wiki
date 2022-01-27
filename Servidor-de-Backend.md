@@ -199,7 +199,7 @@ Index.app.use('*', (req, res) => {
 });
 ```
 
-## Creando el objeto de acceso a los datos
+## Creando el objeto de acceso a los datos (_BlogPostDao_)
 
 A continuación vamos a implementar el objeto de acceso a los datos en nuestra base de datos. Creamos para ello un directorio a dentro de la carpeta _backend_ llamado _dao_ (data access object) y en él un archivo con nombre _BlogPostDao.js_ con el siguiente código.
 
@@ -326,6 +326,8 @@ class Index {
 
 Index.main();
 ```
+
+## Creando el Controlador (_BlogPostController_)
 
 
 
