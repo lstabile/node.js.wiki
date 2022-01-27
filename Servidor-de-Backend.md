@@ -375,5 +375,30 @@ Uno de los parámetros de _req.query_ es blogPostsPerPage el cual chequeamos si 
 
 A continuación invocamos al método _getBlogPosts_ de la clase BlogPostDao. Con lo devuelto construimos el _JSON_ a devolver al cliente.
 
-Solo resta aplicarlo a nuestro _route_. Vamos al archivo _BlogPostRoute.js_ y agregamos lo siguiente:
+Solo resta aplicarlo a nuestro _route_. Vamos al archivo _BlogPostRoute.js_, importamos el controlador BlogPostController y reemplazamos la línea:
+
+```js
+router.route('/').get((req, res) => res.send('hello world'));
+```
+
+por la siguiente:
+
+```js
+router.route('/').get(MoviesController.apiGetMovies);
+```
+
+Al final el archivo debe quedar como el que vemos a continuación:
+
+```js
+import BlogPostController from "./BlogPostController.js";
+
+export default class BlogPostRoute {
+    static configRoutes(router) {
+        router.route('/').get(BlogPostController.apiGetBlogPost);
+        return router;
+    }
+}
+```
+
+De modo que cada vez que hay un request para la URL _http://localhost:5000/api/v1/blogposts/_ se invoque al método _BlogPostController.apiGetBlogPosts_. 
 
