@@ -329,6 +329,36 @@ Index.main();
 
 ## Creando el Controlador (_BlogPostController_)
 
-A continuación vamos a crear un controlador para los documentos _BlogPost_ de modo que el archivo _route_ lo use para acceder a los datos por medio del _dao_. 
+A continuación vamos a crear un controlador para los documentos _BlogPost_ de modo que el archivo _route_ lo use para acceder a los datos por medio del _dao_. En el directorio _api_ creamos un archivo BlogPostController.js con el siguiente código:
+
+```js
+import BlogPostDao from '../dao/BlogPostDao.js';
+
+export default class BlogPostController {
+  static async apiGetBlogPost(req, res, next) {
+    const blogPostsPerPage = req.query.blogPostPerPage? parseInt(req.query.blogPostPerPage) : 20;
+    const page = req.query.page ? parseInt(req.query.page): 0;
+    
+    const filters = {};
+    if (req.query.title) {
+      filters.title = req.query.title;
+    }
+
+    const {blogPostList, totalNumBlogPosts} = await blogPostDao.getBlogPosts(
+      {filter, page, blogPostsPerPage}
+    );
+
+    const response = {
+      blogPosts: blogPostList,
+      page,
+      filters,
+      entries_per_page: blogPostsPerPage,
+      total_results:  totalNumBlogPosts
+    };
+
+    res.json(response);
+  }
+}
+```
 
 
