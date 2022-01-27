@@ -259,3 +259,14 @@ static async getBlogPosts({
   }
 }
 ```
+
+El método _getBlogPosts_ acepta como parámetro un filtro (objeto _filter_). Por defecto no se aplica ninguno, simplemente devuelve los resultados a partir de la página 0 y un máximo de 20. Luego, con el objeto _filter_ construimos el objeto _query_, el cual será vacío en caso de que no se especifique ningún filtro. En caso de que el filtro contenga el texto _'title'_, usamos el operador _$text_ junto con el operador _$search_ para buscar entre los títulos el texto indicado por el cliente. _$text_ permite consultar usando múltiples palabras separadas por espacios (actúa como un _OR_ lógico). *Importante:* Luego tendremos que especificar en nuestro manejado de base de datos que queremos habilitar la búsqueda de textos en el campo _title_. Lo veremos luego.
+
+Las consultas en MongoDB son muy poderosas. Si quisiéramos consultar por una igualdad podríamos asignar al objeto _query_ lo siguiente:
+
+```js
+query = {author: {$eq: filters.author}};
+```
+
+Volviendo al código, lo que hacemos a continuación es buscar todos los documentos que cumplan con nuestra búsqueda asignándolos a un objeto _cursor_. Si hay algún error, simplemente devolvemos una lista vacía y la cantidad de documentos igual a 0. Uno se podría estar preguntando para qué necesitamos un cursor. Dado que nuestra consulta potencialmente podría traer muchísimos documentos, un cursor trae estos documentos en lotes reduciendo as'i
+
