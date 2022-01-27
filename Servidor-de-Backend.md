@@ -272,7 +272,60 @@ Volviendo al código, lo que hacemos a continuación es buscar todos los documen
 
 Finalmente contamos la cantidad de documentos obtenidos en la consulta y retornamos. Debemos hacerlo aparte porque la primera consulta está limitada por el método _limit_.
 
-### Inicializando BlogPostDao
+Finalmente para inicializar BlogPostDao agregamos en el archivo _Index.js_ el _import BlogPostDao from './dao/BlogPostDao.js'_ y en el método _setUpDatabase_ agregamos _await BlogPostDao.injectDB(client);_ para obtener la referencia a la colección _BlogPosts_, justo después de que la conexión a la base de datos quede establecida. 
+
+```js
+import express from 'express';
+import cors from 'cors';
+import BlogRoute from './api/BlogRoute.js';
+import dotenv from 'dotenv';
+import mongodb from 'mongodb';
+import BlogPostDao from './dao/BlogPostDao.js';
+
+class Index {
+    static app = express();
+    static router = express.Router();
+
+    static main() {
+        dotenv.config();
+        Index.setUpServer();
+        Index.setUpDatabase();
+    }
+
+    static setUpServer() {
+        Index.app.use(cors());
+        Index.app.use(express.json());
+
+        Index.app.use('/api/v1/blogPosts', BlogRoute.configRoutes(Index.router));
+        Index.app.use('*', (req, res) => {
+            res.status(404).json({
+                error: 'not found'
+            });
+        });
+    }
+
+    static async setUpDatabase() {
+        const client = new mongodb.MongoClient(process.env.BLOG_DB_URI, {
+            useNewUrlParser: true,
+            useUnifiedTopology: true
+        });
+        const port = process.env.PORT || 8000;
+        try {
+            await client.connect();
+            await BlogPostDao.injectDB(client);
+
+            Index.app.listen(port, () => {
+                console.log(`server is running on port: ${port}`);
+            });
+        } catch (e) {
+            console.error();
+            process.exit(-1);
+        }
+    }
+}
+
+Index.main();
+```
 
 
 
