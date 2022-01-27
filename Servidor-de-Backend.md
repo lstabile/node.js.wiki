@@ -400,5 +400,5 @@ export default class BlogPostRoute {
 }
 ```
 
-De modo que cada vez que hay un request para la URL _http://localhost:5000/api/v1/blogposts/_ se invoque al método _BlogPostController.apiGetBlogPosts_. 
+De modo que cada vez que hay un request para la URL _http://127.0.0.1:5000/api/v1/blogposts/_ se invoque al método _BlogPostController.apiGetBlogPosts_. 
 
