@@ -61,7 +61,7 @@ class Index {
     Index.app.use(cors());
     Index.app.use(express.json());
 
-    Index.app.use('/api/v1/blogPosts', BlogPostRoute.configRoutes(Index.router));
+    Index.app.use('/api/v1/blogPost', BlogPostRoute.configRoutes(Index.router));
     Index.app.use('*', (req, res) => {
       res.status(404).json({error: 'not found'});
     });
@@ -77,7 +77,7 @@ Dentro de la clase Index, el atributo estático _app_ crea nuestro servidor por 
 
 _setUpServer_ configura la ejecución del servidor. En él agregamos los middlewares de _cors_ y _express.json_ (middleware de parseo de json que permite al servidor leer y aceptar _JSON_ en el _body_ del _request_) en primer lugar. Middlewares son funciones que _Express_ ejecuta en el medio, después de que llega el _request_ y antes de devolver el _response_. Estos middlewares se registran por medio de la función _use_de nuestro atributo app que es de tipo _express_.
 
-Luego especificamos las routes iniciales, a saber, '/api/v1/blogPosts' y '*'. Por convención las urls de las APIs comienzan con '/api/<número de versión>'. Finalmente invocamos el método estático de la clase Index.
+Luego especificamos las routes iniciales, a saber, '/api/v1/blogPost' y '*'. Por convención las urls de las APIs comienzan con '/api/<número de versión>'. Finalmente invocamos el método estático de la clase Index.
 
 ### Almacenando variables de entorno y conexión con la base de datos
 
@@ -112,7 +112,7 @@ class Index {
     Index.app.use(cors());
     Index.app.use(express.json());
 
-    Index.app.use('/api/v1/blogPosts', BlogPostRoute.configRoutes(Index.router));
+    Index.app.use('/api/v1/blogPost', BlogPostRoute.configRoutes(Index.router));
     Index.app.use('*', (req, res) => {
       res.status(404).json({error: 'not found'});
     });
@@ -163,13 +163,13 @@ export default class BlogPostRoute {
 }
 ```
 
-_BlogPostRoute.js_ tendrá las distintas rutas donde se puede ir. Por ahora solo vamos a tener la ruta a '/' como ejemplo. El método estático _configRoutes(router)_ utiliza _router_ de express definidas en Index.js para agregar rutas a _express_. Si nos dirigimos a _localhost:8000/api/v1/blogPosts_ deberíamos obtener la respuesta _'hello world'_. Esto es porque en _Index.js_ nosotros importamos BlogPostRoute.js y especificamos lo siguiente:
+_BlogPostRoute.js_ tendrá las distintas rutas donde se puede ir. Por ahora solo vamos a tener la ruta a '/' como ejemplo. El método estático _configRoutes(router)_ utiliza _router_ de express definidas en Index.js para agregar rutas a _express_. Si nos dirigimos a _localhost:8000/api/v1/blogPost_ deberíamos obtener la respuesta _'hello world'_. Esto es porque en _Index.js_ nosotros importamos BlogPostRoute.js y especificamos lo siguiente:
 
 ```js
-Index.app.use('/api/v1/blogPosts', BlogPostRoute.configRoutes(Index.router));
+Index.app.use('/api/v1/blogPost', BlogPostRoute.configRoutes(Index.router));
 ```
 
-Por lo que todas las rutas definidas en _BlogPostRoute.js_ comenzarán con _'/api/v1/blogPosts'_. 
+Por lo que todas las rutas definidas en _BlogPostRoute.js_ comenzarán con _'/api/v1/blogPost'_. 
 
 ### Corriendo la aplicación
 
@@ -191,7 +191,7 @@ Recordar que en caso de que estemos usando el servidor de base de datos local, e
 lulu:~ lstabile$ mongod --config /usr/local/etc/mongod.conf
 ```
 
-Finalmente yendo a la url _http://localhost:5000/api/v1/blogPosts_ deberíamos ver el mensaje de 'helio world'. En caso de introducir otra url debería retornarnos el _JSON_ {"error":"not found"}, el cual es devuelto por la route:
+Finalmente yendo a la url _http://localhost:5000/api/v1/blogPost_ deberíamos ver el mensaje de 'helio world'. En caso de introducir otra url debería retornarnos el _JSON_ {"error":"not found"}, el cual es devuelto por la route:
 
 ```js
 Index.app.use('*', (req, res) => {
@@ -296,7 +296,7 @@ class Index {
         Index.app.use(cors());
         Index.app.use(express.json());
 
-        Index.app.use('/api/v1/blogPosts', BlogPostRoute.configRoutes(Index.router));
+        Index.app.use('/api/v1/blogPost', BlogPostRoute.configRoutes(Index.router));
         Index.app.use('*', (req, res) => {
             res.status(404).json({
                 error: 'not found'
@@ -400,7 +400,7 @@ export default class BlogPostRoute {
 }
 ```
 
-De modo que cada vez que hay un request para la URL _http://127.0.0.1:5000/api/v1/blogposts/_ se invoque al método _BlogPostController.apiGetBlogPosts_. Dado que por ahora no hemos ingresado datos en la base, la respuesta será:
+De modo que cada vez que hay un request para la URL _http://127.0.0.1:5000/api/v1/blogpost/_ se invoque al método _BlogPostController.apiGetBlogPosts_. Dado que por ahora no hemos ingresado datos en la base, la respuesta será:
 
 ```js
 {
