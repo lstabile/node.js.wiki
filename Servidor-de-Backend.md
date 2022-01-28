@@ -248,11 +248,11 @@ static async getBlogPosts({
       .skip(blogPostsPerPage*page);
 
     const blogPostList = await cursor.toArray();
-    const totalNumBlogPosts = await BlogPostsDao
+    const totalNumBlogPosts = await BlogPostDao
       .blogPosts
       .countDocuments(query);
 
-    return {blogPostsList, totalNumBlogPosts};
+    return {blogPostList, totalNumBlogPosts};
   } catch (e) {
     console.error(`No se pudo invocar el comando find, ${e}`);
     return {blogPostList: [], totalNumBlogPosts: 0};
