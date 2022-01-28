@@ -436,6 +436,77 @@ export default class BlogPostRoute {
 }
 ```
 
-De esta forma estamos indicando que según la acción que reciba el servidor en el _request_ hacia el recurso _'/api/v1/blogpost'_ + _'/'_ estaremos invocando su respectivo método en el controlador _BlogPostController_. 
+De esta forma estamos indicando que según la acción que reciba del _request_ hacia el recurso _'/api/v1/blogpost'_ + _'/'_ estaremos invocando su respectivo método en el controlador _BlogPostController_. 
+
+A continuación agregamos cada uno de los métodos _apiCreateBlogPost_, _apiUpdateBlogPost_ y _apiDeleteBlogPost_ al controlador. Arrancamos por el primero:
+
+```js
+    static async apiCreateBlogPost(req, res, next) {
+        try {
+            const { blogPost } = req.body;
+            const date = new Date();
+
+            const response = await BlogPostDao.addBlogPost(blogPost, date);
+            res.json({ status: 'success' });
+        } catch (e) { 
+            res.status(500).json({ error: e.message });
+        }
+    }
+```
+
+En primer lugar obtenemos los datos del _body_ de la solicitud (_req.body_). Recordar que para el _get_ lo obtuvimos del _query_ de la misma. La diferencia esta en que para los _post_ los datos se envían en el body de la solicitud y para el _get_ en la misma _url_. Luego lo que hacemos es enviar la información a la capa de acceso a datos haciendo uso de la operación _BlogPostDao.addBlogPost_ que aún no hemos implementado. En caso de éxito devuelve un json con el campo _status_ con el valor _success_ y en caso contrario con _status_ igual a 500. 
+
+El siguiente método a agregar al controlador es _apiUpdateBlogPost_ cuyo código vemos a continuación:
+
+```js
+    static async apiUpdateBlogPost(req, res, next) {
+        try {
+
+            const blogPostId = req.body._id;
+            const { blogPost } = req.body;
+
+            const date = new Date();
+
+            const blogPostResponse = await BlogPostDao.updateBlogPost(blogPostId, blogPost, date);
+            const { error } = blogPostResponse;
+
+            if (error) { 
+                res.status.json({ error });
+            }
+
+            if (blogPostResponse === 0) { 
+                throw new Error('No fue posible actualizar el BlogPost');
+            }
+
+            res.json({ status: 'success' });
+
+        } catch (e) {
+            res.status(500).json({ error: e.message });
+        }
+    }
+```
+
+Al igual que en el método _apiCreateBlogPost_, obtenemos los los datos relevantes del _body_ del objeto _request_. Luego invocamos de la clase de acceso a datos el método _BlogPostDao.update(blogPostId, blogPost, date)_. Esta operación devuelve un documento _ blogPostResponse_ el cual contiene la propiedad _modifiedCount_ conteniendo la cantidad de documentos modificados el cual chequeamos para asegurarnos que efectivamente se actualizó el documento.
+
+El último método a agregar al controlador es _apiDeleteBlogPost_ cuyo código vemos a continuación:
+
+```js
+    static async apiDeleteBlogPost(req, res, next) { 
+        try {
+            const blogPostId = req.body._id;
+
+            console.log('apiDeleteBlogPost', req.body);
+            const BlogPostResponse = await BlogPostDao.deleteBlogPost(blogPostId);
+
+            res.json({ status: 'success' })
+        } catch (e) { 
+            res.status(500).json({error: e.message})
+        }
+    }
+```
+
+Al igual que antes obtenemos la información del _body_ del _request_ e invocamos el correspondiente método en la clase de acceso a datos. Solo resta agregar los métodos en esta clase (_BlogPostDao_).
+
+
 
 (*) Indice campo _'title'_ en mongoDB.
