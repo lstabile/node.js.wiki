@@ -505,8 +505,61 @@ El último método a agregar al controlador es _apiDeleteBlogPost_ cuyo código 
     }
 ```
 
-Al igual que antes obtenemos la información del _body_ del _request_ e invocamos el correspondiente método en la clase de acceso a datos. Solo resta agregar los métodos en esta clase (_BlogPostDao_).
+Al igual que antes obtenemos la información del _body_ del _request_ e invocamos el correspondiente método en la clase de acceso a datos. Solo resta agregar los métodos en esta clase (_BlogPostDao_). Editamos el archivo BlogPostDao.js y agregamos los siguiente métodos:
 
+```js
+    static async addBlogPost(blogPost, date) {
+        try {
+            const blogPostDoc = {
+                title: blogPost.title,
+                body: blogPost.body,
+                createdDate: date
+            };
 
+            return await BlogPostDao.blogPosts.insertOne(blogPostDoc);
+        } catch (e) {
+            console.error(`No fue posible agregar el blogPost: ${e}`);
+
+            return {
+                error: e
+            };
+        }
+
+    }
+
+    static async updateBlogPost(blogPostId, blogPost, date) {
+        try {
+            const updateResponse = await BlogPostDao.blogPosts.updateOne({
+                _id: BlogPostDao.ObjectId(blogPostId)
+            }, {
+                $set: {
+                    title: blogPost.title,
+                    body: blogPost.body,
+                    updatedDate: date
+                }
+            });
+
+            return updateResponse;
+        } catch (e) {
+            console.error(`No fue posible actualizar el BlogPost: ${e}`);
+            return {
+                error: e
+            };
+        }
+    }
+
+    static async deleteBlogPost(blogPostId) {
+        try {
+            const deleteResponse = await BlogPostDao.blogPosts.deleteOne({
+                _id: BlogPostDao.ObjectId(blogPostId)
+            });
+        } catch (e) {
+            console.error(`No fue posible eliminar el BlogPost: ${e}`);
+            return { error: e };
+        }
+    }
+```
+
+En primer lugar para el método _addBlogPost_ creamos un documento donde almacenamos la información y luego lo agregamos a la colección _BlogPosts_ con _insertOne_. Para el caso de _updateBlogPost_ y _deleteBlogPost_, para hacer referencia a los identificadores de la colecciones hacemos uso de _BlogPostDao.ObjectId(blogPostId)_. Cuando invocamos _blogPosts.updateOne_ indicamos en el primer parámetro el criterio que tiene que cumplir el objeto que queremos actualizar y en el segundo el dato a cambiar. Hacemos algo similar con _blogPosts.deleteOne_, salvo que en este caso el segundo parámetro no tiene sentido.
 
 (*) Indice campo _'title'_ en mongoDB.
