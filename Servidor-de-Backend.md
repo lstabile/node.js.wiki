@@ -400,5 +400,42 @@ export default class BlogPostRoute {
 }
 ```
 
-De modo que cada vez que hay un request para la URL _http://127.0.0.1:5000/api/v1/blogposts/_ se invoque al método _BlogPostController.apiGetBlogPosts_. 
+De modo que cada vez que hay un request para la URL _http://127.0.0.1:5000/api/v1/blogposts/_ se invoque al método _BlogPostController.apiGetBlogPosts_. Dado que por ahora no hemos ingresado datos en la base, la respuesta será:
 
+```js
+{
+	"blogPosts": [],
+	"page": 0,
+	"filters": {},
+	"entries_per_page": 20,
+	"total_results": 0
+}
+```
+
+Para que las búsquedas por el campo _'title'_ funcionen debemos agregar como índice el mismo en MongoDB lo cual veremos más adelante.(*)
+
+
+### Alta, baja y modificación de BlogPosts
+
+A continuación crearemos _routes_ para _post_, _put_ y _delete_. _Post_ es para crear un BlogPost, _put_ es para editarlo y _delete_ es para eliminarlo. En el archivo _BlogPostRoute.js_ agregamos en la sentencia  _router.route('/').get(BlogPostController.apiGetBlogPost);_ las acciones _post_, _put_ y delete respectivamente quedando el archivo como vemos a continuación:
+
+```js
+import BlogPostController from "./BlogPostController.js";
+
+export default class BlogPostRoute {
+    static configRoutes(router) {
+        router
+            .route('/')
+            .get(BlogPostController.apiGetBlogPost)
+            .post(BlogPostController.apiCreateBlogPost)
+            .put(BlogPostController.apiUpdateBlogPost)
+            .delete(BlogPostController.apiDeleteBlogPost);
+
+        return router;
+    }
+}
+```
+
+De esta forma estamos indicando que según la acción que reciba el servidor en el _request_ hacia el recurso _'/api/v1/blogpost'_ + _'/'_ estaremos invocando su respectivo método en el controlador _BlogPostController_. 
+
+(*) Indice campo _'title'_ en mongoDB.
