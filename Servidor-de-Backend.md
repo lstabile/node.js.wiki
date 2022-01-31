@@ -520,9 +520,7 @@ Al igual que antes obtenemos la información del _body_ del _request_ e invocamo
         } catch (e) {
             console.error(`No fue posible agregar el blogPost: ${e}`);
 
-            return {
-                error: e
-            };
+            throw new Error(e.message);
         }
 
     }
@@ -542,9 +540,8 @@ Al igual que antes obtenemos la información del _body_ del _request_ e invocamo
             return updateResponse;
         } catch (e) {
             console.error(`No fue posible actualizar el BlogPost: ${e}`);
-            return {
-                error: e
-            };
+
+            throw new Error(e.message);
         }
     }
 
@@ -555,7 +552,8 @@ Al igual que antes obtenemos la información del _body_ del _request_ e invocamo
             });
         } catch (e) {
             console.error(`No fue posible eliminar el BlogPost: ${e}`);
-            return { error: e };
+            
+            throw new Error(e.message);
         }
     }
 ```
