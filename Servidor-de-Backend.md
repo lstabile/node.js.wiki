@@ -560,4 +560,18 @@ Al igual que antes obtenemos la información del _body_ del _request_ e invocamo
 
 En primer lugar para el método _addBlogPost_ creamos un documento donde almacenamos la información y luego lo agregamos a la colección _BlogPosts_ con _insertOne_. Para el caso de _updateBlogPost_ y _deleteBlogPost_, para hacer referencia a los identificadores de la colecciones hacemos uso de _BlogPostDao.ObjectId(blogPostId)_. Cuando invocamos _blogPosts.updateOne_ indicamos en el primer parámetro el criterio que tiene que cumplir el objeto que queremos actualizar y en el segundo el dato a cambiar. Hacemos algo similar con _blogPosts.deleteOne_, salvo que en este caso el segundo parámetro no tiene sentido.
 
+Si intentamos hacer un alta en la base de datos, obtenemos el siguiente error:
+
+```js
+{
+	"error": "Cannot read properties of undefined (reading 'title')"
+}
+```
+
+Esto se debe a que no hemos definido el _Schema_ del documento _BlogPost_ y es lo que haremos a continuación.
+
+### Definiendo el esquema del documento _BlogPost_
+
+
+
 (*) Indice campo _'title'_ en mongoDB.
