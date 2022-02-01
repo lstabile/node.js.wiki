@@ -569,10 +569,10 @@ _Mongoose_ le permite definir objetos con un esquema fuertemente tipado que se a
 1. String (Cadena)
 2. Number (Número)
 3. Date (Fecha)
-4. Buffer
+4. Buffer (Permite guardar datos binarios.)
 5. Boolean (Booleano)
 6. Mixed (Mixto)
-7. ObjectId
+7. ObjectId (Comúnmente especifica un enlace a otro documento en su base de datos)
 8. Array (Matriz)
 
 Cada tipo de datos le permite especificar:
@@ -583,5 +583,9 @@ Cada tipo de datos le permite especificar:
 * una función get que le permite manipular los datos antes de que se devuelva como un objeto
 * una función de conjunto que le permite manipular los datos antes de guardarlos en la base de datos
 * crear índices para permitir que los datos se obtengan más rápido
+
+En resumen, _Mongoose_ es una biblioteca de JavaScript que le permite definir esquemas con datos fuertemente tipados. Una vez que se define un esquema, _Mongoose_ le permite crear un Modelo basado en un esquema específico. Un modelo de mongoose se asigna a un documento MongoDB a través de la definición del esquema del modelo.
+
+Una vez que haya definido sus esquemas y modelos, _Mongoose_ contiene muchas funciones diferentes que le permiten validar, guardar, eliminar y consultar sus datos utilizando las funciones comunes de MongoDB. 
 
 (*) Indice campo _'title'_ en mongoDB.
