@@ -590,6 +590,27 @@ Una vez que haya definido sus esquemas y modelos, _Mongoose_ contiene muchas fun
 
 #### Definiendo el esquema
 
+Volviendo al _blog_, creamos un directorio _model_ dentro del proyecto raíz y un archivo que llamamos _BlogPost.js_ con el siguiente contenido.
+
+```js
+import mongoose from 'mongoose';
+
+const Schema = mongoose.Schema;
+
+const BlogPostSchema = new Schema({
+    title: {
+        type: String,
+        required: true
+    },
+    body: String
+});
+
+const BlogPost = mongoose.model('BlogPost', BlogPostSchema);
+
+export default BlogPost;
+```
+
+Definimos el _Schema_ el cual va a estar compuesto de dos campos, _title_ y _body_. Aparte del tipo declaramos el campo _title_ como requerido.
 
 
 (*) Indice campo _'title'_ en mongoDB.
