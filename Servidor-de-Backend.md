@@ -560,9 +560,28 @@ Al igual que antes obtenemos la información del _body_ del _request_ e invocamo
 
 En primer lugar para el método _addBlogPost_ creamos un documento donde almacenamos la información y luego lo agregamos a la colección _BlogPosts_ con _insertOne_. Para el caso de _updateBlogPost_ y _deleteBlogPost_, para hacer referencia a los identificadores de la colecciones hacemos uso de _BlogPostDao.ObjectId(blogPostId)_. Cuando invocamos _blogPosts.updateOne_ indicamos en el primer parámetro el criterio que tiene que cumplir el objeto que queremos actualizar y en el segundo el dato a cambiar. Hacemos algo similar con _blogPosts.deleteOne_, salvo que en este caso el segundo parámetro no tiene sentido.
 
-
 ### Definiendo el esquema del documento _BlogPost_
 
-Si bien en base de datos no relacionales los documentos no tienen estructura, a nivel de la aplicación es deseable que no ingresen cualquier cosa. La librería mongoose nos permite definir dicha estructura.
+Si bien en bases de datos no relacionales los documentos no tienen estructura, a nivel de la aplicación es deseable que no se ingrese cualquier cosa. La librería _mongoose_ nos permite definir dicha estructura. _Mongoose_ es un marco de JavaScript que se usa comúnmente en una aplicación Node.js con una base de datos MongoDB.
+
+_Mongoose_ le permite definir objetos con un esquema fuertemente tipado que se asigna a un documento _MongoDB_. _Mongoose_ proporciona una increíble cantidad de funcionalidades para crear y trabajar con esquemas. _Mongoose_ actualmente contiene ocho _SchemaTypes_ que una propiedad se guarda como cuando se conserva a MongoDB. Son:
+
+1. String (Cadena)
+2. Number (Número)
+3. Date (Fecha)
+4. Buffer
+5. Boolean (Booleano)
+6. Mixed (Mixto)
+7. ObjectId
+8. Array (Matriz)
+
+Cada tipo de datos le permite especificar:
+
+* un valor predeterminado
+* una función de validación personalizada
+* indica que se requiere un campo
+* una función get que le permite manipular los datos antes de que se devuelva como un objeto
+* una función de conjunto que le permite manipular los datos antes de guardarlos en la base de datos
+* crear índices para permitir que los datos se obtengan más rápido
 
 (*) Indice campo _'title'_ en mongoDB.
