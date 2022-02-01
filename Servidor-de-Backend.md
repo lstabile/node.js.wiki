@@ -560,7 +560,7 @@ Al igual que antes obtenemos la información del _body_ del _request_ e invocamo
 
 En primer lugar para el método _addBlogPost_ creamos un documento donde almacenamos la información y luego lo agregamos a la colección _BlogPosts_ con _insertOne_. Para el caso de _updateBlogPost_ y _deleteBlogPost_, para hacer referencia a los identificadores de la colecciones hacemos uso de _BlogPostDao.ObjectId(blogPostId)_. Cuando invocamos _blogPosts.updateOne_ indicamos en el primer parámetro el criterio que tiene que cumplir el objeto que queremos actualizar y en el segundo el dato a cambiar. Hacemos algo similar con _blogPosts.deleteOne_, salvo que en este caso el segundo parámetro no tiene sentido.
 
-### Definiendo el esquema del documento _BlogPost_
+### Definiendo el esquema del documento _BlogPost_ con _mongoose_
 
 Si bien en bases de datos no relacionales los documentos no tienen estructura, a nivel de la aplicación es deseable que no se ingrese cualquier cosa. La librería _mongoose_ nos permite definir dicha estructura. _Mongoose_ es un marco de JavaScript que se usa comúnmente en una aplicación Node.js con una base de datos MongoDB.
 
@@ -587,5 +587,9 @@ Cada tipo de datos le permite especificar:
 En resumen, _Mongoose_ es una biblioteca de JavaScript que le permite definir esquemas con datos fuertemente tipados. Una vez que se define un esquema, _Mongoose_ le permite crear un Modelo basado en un esquema específico. Un modelo de mongoose se asigna a un documento MongoDB a través de la definición del esquema del modelo.
 
 Una vez que haya definido sus esquemas y modelos, _Mongoose_ contiene muchas funciones diferentes que le permiten validar, guardar, eliminar y consultar sus datos utilizando las funciones comunes de MongoDB. 
+
+#### Definiendo el esquema
+
+
 
 (*) Indice campo _'title'_ en mongoDB.
