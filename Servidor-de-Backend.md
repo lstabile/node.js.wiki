@@ -633,7 +633,8 @@ const Schema = mongoose.Schema;
 const BlogPostSchema = new Schema({
     title: {
         type: String,
-        required: true
+        required: true,
+        index: true
     },
     body: String
 });
@@ -643,7 +644,7 @@ const BlogPost = mongoose.model('BlogPost', BlogPostSchema);
 export default BlogPost;
 ```
 
-Definimos el _Schema_ el cual va a estar compuesto de dos campos, _title_ y _body_. Aparte del tipo declaramos el campo _title_ como requerido.
+Definimos el _Schema_ el cual va a estar compuesto de dos campos, _title_ y _body_. Aparte del tipo declaramos que el campo _title_ es requerido y es índice.
 
 
 (*) Indice campo _'title'_ en mongoDB.
