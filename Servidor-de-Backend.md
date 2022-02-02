@@ -648,6 +648,28 @@ Definimos el _Schema_ el cual va a estar compuesto de dos campos, _title_ y _bod
 
 ### Modificando _BlogPostDao_ para acceder a _MongoDB_ por medio de _mongoose_
 
+Habiendo establecido la conexión con _MongoDB_ por medio de _mongoose_, a continuación ilustraremos las operaciones CRUD. Las mismas deberán sustituir las existentes actualmente en el archivo _BlogPostDao.js_. 
+
+#### Create BlogPost
+
+```js
+    static async addBlogPost(blogPost, date) {
+
+        try {
+            const blogPostResponse = await BlogPost.create({
+                title: blogPost.title,
+                body: blogPost.body,
+                created: date
+            });
+
+            return blogPostResponse;
+        } catch (error) {
+            console.trace(error)
+
+            throw error;
+        }
+
+    }
+```
 
 
-(*) Indice campo _'title'_ en mongoDB.
