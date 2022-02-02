@@ -594,7 +594,7 @@ Para conectarnos con _MongoDB_ desde _Node_ necesitamos una librería que oficia
 npm install mongoose
 ```
 
-#### Conectando con MongoDB desde Node
+#### Conectando con _MongoDB_ desde _Node_ por medio de _mongoose_
 
 Desde el archivo _Index.js_ cambiamos la conexión a _MongoDB_ de hacerlo por medio de _mongoose_ tal como mostramos a continuación. 
 
