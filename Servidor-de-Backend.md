@@ -671,6 +671,46 @@ Habiendo establecido la conexión con _MongoDB_ por medio de _mongoose_, a conti
 
     }
 ```
+#### Read BlogPost
+
+```js
+   static async getBlogPosts({
+        filters = null,
+        page = 0,
+        blogPostsPerPage = 20,
+    } = {}) {
+
+        let query = {};
+        if (filters) {
+            if ('title' in filters) {
+                query = {
+                    title: filters.title
+                };
+            }
+        }
+
+        try {
+            const blogPostList = await BlogPost
+                .find(query)
+                .limit(blogPostsPerPage)
+                .skip(blogPostsPerPage * page);
+
+            const totalNumBlogPosts = await BlogPost
+                .countDocuments(query);
+
+            return {
+                blogPostList,
+                totalNumBlogPosts
+            };
+        } catch (e) {
+            console.error(`No se pudo invocar el comando find, ${e}`);
+            return {
+                blogPostList: [],
+                totalNumBlogPosts: 0
+            };
+        }
+    }
+```
 
 #### Update BlogPost
 
@@ -695,3 +735,16 @@ Habiendo establecido la conexión con _MongoDB_ por medio de _mongoose_, a conti
     }
 ```
 
+#### Delete BlogPost
+
+```js
+    static async deleteBlogPost(blogPostId) {
+        try {
+            await BlogPost.findByIdAndDelete(blogPostId);
+        } catch (e) {
+            console.trace(e)
+
+            throw e;
+        }
+    }
+```
