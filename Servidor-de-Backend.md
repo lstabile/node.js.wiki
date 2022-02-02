@@ -723,6 +723,8 @@ Habiendo establecido la conexión con _MongoDB_ por medio de _mongoose_, a conti
                     title: blogPost.title,
                     body: blogPost.body,
                     updatedDate: date
+                }, {
+                    new: true
                 }
             );
 
@@ -734,6 +736,8 @@ Habiendo establecido la conexión con _MongoDB_ por medio de _mongoose_, a conti
         }
     }
 ```
+
+Por medio del parámetro { new: true }, la función findByIdAndUpdate devolverá el objeto luego de haberse modificado. En caso de no especificar, por defecto devolverá el no actualizado pues por defecto el valor de new es false.
 
 #### Delete BlogPost
 
