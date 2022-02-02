@@ -623,7 +623,7 @@ En primer lugar incluimos el módulo _mongoose_ y redefinimos el método _setUpD
 
 #### Definiendo el esquema
 
-Volviendo al _blog_, creamos un directorio _model_ dentro del proyecto raíz y un archivo que llamamos _BlogPost.js_ con el siguiente contenido.
+Volviendo al _blog_, creamos un directorio _model_ dentro del proyecto raíz. Básicamente los objetos del modelo representan colecciones en nuestra base de datos los cuales definimos por medio de la interfaz _Schema_. Agregamos un archivo en ese directorio que llamamos _BlogPost.js_ con el siguiente contenido.
 
 ```js
 import mongoose from 'mongoose';
@@ -644,7 +644,9 @@ const BlogPost = mongoose.model('BlogPost', BlogPostSchema);
 export default BlogPost;
 ```
 
-Definimos el _Schema_ el cual va a estar compuesto de dos campos, _title_ y _body_. Aparte del tipo declaramos que el campo _title_ es requerido y es índice.
+Definimos el _Schema_ el cual va a estar compuesto de dos campos, _title_ y _body_. Aparte del tipo declaramos que el campo _title_ es requerido y es índice. Un _Schema_ representa como una colección debería verse. Cada documento de la colección debería tener un campo definido en el esquema. Luego, por medio de _mongoose.model_ accedemos a la base de datos donde el primer parámetro es el nombre singular de la colección por lo que nuestra colección se va a llamar _BlogPosts_. Luego exportamos la variable _BlogPost_ de modo que cuando otros archivos necesiten esta variable puedan importarlos. Solo podemos exportar una variable por archivo.
+
+
 
 
 (*) Indice campo _'title'_ en mongoDB.
