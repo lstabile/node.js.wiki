@@ -588,6 +588,39 @@ En resumen, _Mongoose_ es una biblioteca de JavaScript que le permite definir es
 
 Una vez que haya definido sus esquemas y modelos, _Mongoose_ contiene muchas funciones diferentes que le permiten validar, guardar, eliminar y consultar sus datos utilizando las funciones comunes de MongoDB. 
 
+Para conectarnos con _MongoDB_ desde _Node_ necesitamos una librería que oficialmente esta publicada en [https://www.npmjs.com/package/mongoose](https://www.npmjs.com/package/mongoose) la cual podemos instalar con el siguiente comando:
+
+```js
+npm install mongoose
+```
+
+#### Conectando con MongoDB desde Node
+
+Desde el archivo _Index.js_ cambiamos la conexión a _MongoDB_ de hacerlo por medio de _mongoose_ tal como mostramos a continuación. 
+
+```js
+import mongoose from 'mongoose';
+...
+
+    static async setUpDatabase() {
+
+        const port = process.env.PORT || 8000;
+        try {
+            await mongoose.connect("mongodb://127.0.0.1:27017/blog");
+
+            Index.app.listen(port, () => {
+                console.log(`server is running on port: ${port}`);
+            });
+        } catch (e) {
+            console.error();
+            process.exit(-1);
+        }
+    }
+}
+```
+
+En primer lugar incluimos el módulo _mongoose_ y redefinimos el método _setUpDatabase_. En ese método definimos la conexión con _mongoose.connect_ el cual recibe como parámetro el _hostname_ (127.0.0.1:27017) y nombre de la base de datos (_blog_). En caso de que la base de datos no exista, _MongoDB_ la creará. A continuación pasaremos a definir el esquema.
+
 #### Definiendo el esquema
 
 Volviendo al _blog_, creamos un directorio _model_ dentro del proyecto raíz y un archivo que llamamos _BlogPost.js_ con el siguiente contenido.
