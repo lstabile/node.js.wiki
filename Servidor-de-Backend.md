@@ -672,4 +672,26 @@ Habiendo establecido la conexión con _MongoDB_ por medio de _mongoose_, a conti
     }
 ```
 
+#### Update BlogPost
+
+```js
+    static async updateBlogPost(blogPostId, blogPost, date) {
+        try {
+            const updateResponse = await BlogPost.findByIdAndUpdate(
+                blogPostId,
+                {
+                    title: blogPost.title,
+                    body: blogPost.body,
+                    updatedDate: date
+                }
+            );
+
+            return updateResponse;
+        } catch (e) {
+            console.trace(e)
+
+            throw e;
+        }
+    }
+```
 
