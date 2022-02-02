@@ -656,13 +656,13 @@ Habiendo establecido la conexión con _MongoDB_ por medio de _mongoose_, a conti
     static async addBlogPost(blogPost, date) {
 
         try {
-            const blogPostResponse = await BlogPost.create({
+            const createResponse = await BlogPost.create({
                 title: blogPost.title,
                 body: blogPost.body,
                 created: date
             });
 
-            return blogPostResponse;
+            return createResponse;
         } catch (error) {
             console.trace(error)
 
