@@ -648,7 +648,7 @@ Definimos el _Schema_ el cual va a estar compuesto de dos campos, _title_ y _bod
 
 ### Modificando _BlogPostDao_ para acceder a _MongoDB_ por medio de _mongoose_
 
-Habiendo establecido la conexión con _MongoDB_ por medio de _mongoose_, a continuación ilustraremos las operaciones CRUD. Las mismas deberán sustituir las existentes actualmente en el archivo _BlogPostDao.js_. 
+Habiendo establecido la conexión con _MongoDB_ por medio de _mongoose_, a continuación ilustraremos las operaciones CRUD. Las mismas deberán sustituir las existentes en el archivo _BlogPostDao.js_. 
 
 #### Create BlogPost
 
