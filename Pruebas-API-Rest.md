@@ -7,3 +7,30 @@ Para instalar _supertest_ vamos al directorio del proyecto y ejecutamos el sigui
 ```console
 lulu:backend lstabile$ npm install supertest --save-dev
 ```
+
+
+# En contextos TDD
+
+En contextos TDD es común usar _express-generator_ de modo de obtener rápidamente un proyecto que expone una api rest básica, hacer unas pequeñas modificaciones y comenzar a escribir los test. Un ejemplo de uso se puede ver en [NodeJS Express Test-Driven API Development (TDD)](https://www.youtube.com/watch?v=M44umyYPiuo).
+
+Arrancamos ejecutando en el directorio del proyecto el siguiente comando:
+
+```console
+lulu:api-tdd lstabile$ npx express-generator --no-view api-tdd
+```
+
+Luego instalamos en el proyecto las dependencias necesarias utilizando _npm install_ y agregamos _jest_ y _supertest_.
+
+```console
+lulu:api-tdd lstabile $ npm install
+...
+lulu:api-tdd lstabile $ npm install -D jest supertest
+```
+
+Finalmente agregamos al archivo _package.json_, dentro de script la siguiente línea, de modo que cada vez que el código cambie, las pruebas se ejecuten (_--watchall_). 
+
+```js
+    "test": "jest --watchall"
+```
+
+Luego si de consola ejecutamos _npm test_ veremos que se ejecuta aunque obviamente no encuentra ningún _test_.
