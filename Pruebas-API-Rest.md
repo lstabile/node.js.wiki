@@ -137,6 +137,6 @@ Luego, en nuestra última prueba chequeamos que cuando le pasemos en un post, el
       .send({
         name: 23
       })
-      .exprect(422);
+      .expect(422);
   });
 ```
