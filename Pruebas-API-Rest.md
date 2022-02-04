@@ -35,7 +35,7 @@ Finalmente agregamos al archivo _package.json_, dentro de script la siguiente l�
 
 Luego si de consola ejecutamos _npm test_ veremos que se ejecuta aunque obviamente no encuentra ningún _test_ porque todavía no hemos escrito ninguno. 
 
-A continuación creamos un archivo que llamamos _app.test.js_ en el directorio de _app.js_ con lo siguiente:
+A continuación creamos un archivo que llamamos _app.test.js_ en el directorio de _app.js_ en donde definiremos un conjunto de casos de pruebas que definirán la api que desarrollaremos a posteriori. En particular veremos un ejemplo de ua _API_ de una lista de tareas pendientes (todo list). Por medio de la misma habilitamos las operaciones _CRUD_. 
 
 ```js
 const request = require('supertest');
@@ -52,5 +52,8 @@ describe('Todos API', () => {
 
   it('GET /todos --> validates request body', () => {});
 });
-
 ``` 
+
+En el archivo definimos un bloque describe para agrupar las pruebas. Luego en cada una de las invocaciones _it_ recibe como parámetro la _descripción_ y el _callback_ a ejecutar la prueba. Las de arriba podría ser un punta pie inicial para el proceso TDD sencillo de una TODO List API.
+
+
