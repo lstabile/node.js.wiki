@@ -54,6 +54,11 @@ describe('Todos API', () => {
 });
 ``` 
 
-En el archivo definimos un bloque describe para agrupar las pruebas. Luego en cada una de las invocaciones _it_ recibe como parámetro la _descripción_ y el _callback_ a ejecutar la prueba. Las de arriba podría ser un punta pie inicial para el proceso TDD sencillo de una TODO List API.
+En el archivo definimos un bloque describe para agrupar las pruebas. Luego en cada una de las invocaciones _it_ recibe como parámetro la _descripción_ y el _callback_ a ejecutar la prueba. Las de arriba podría ser un punta pie inicial para el proceso TDD sencillo de una TODO List API aunque faltaría también un ejemplo para _Update_ y _Delete_. Veremos cada una a continuación:
+
+```js
+
+```
+
 
 
