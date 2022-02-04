@@ -33,4 +33,4 @@ Finalmente agregamos al archivo _package.json_, dentro de script la siguiente l�
     "test": "jest --watchall"
 ```
 
-Luego si de consola ejecutamos _npm test_ veremos que se ejecuta aunque obviamente no encuentra ningún _test_.
+Luego si de consola ejecutamos _npm test_ veremos que se ejecuta aunque obviamente no encuentra ningún _test_ porque todavía no hemos escrito ninguno. 
