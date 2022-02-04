@@ -110,6 +110,21 @@ Para el caso del Create, debería devolver el objeto creado.
 
 ```js
   it('POST /todos --> created todo', () => {
-    
+    return supertest(app)
+      .post(/todos)
+      .send({
+        name: 'ir al supermercado'
+      })
+      .expect('Content-Type', /json/)
+      .expect(201)
+      .then(response => {
+        expect(response.body).toEquals(
+          expect.objectContaining({
+            name: 'ir al supermercado',
+            completed: false
+        });
   });
 ```
+
+En primer lugar, por tratarse de una solicitud _POST_, por medio de _send_ enviamos en body de la misma la cual contiene el objeto a crearse, el cual por defecto debería estar como no completado. Debemos esperar que del lado del servidor nos devuelva un _Content-Type_ de tipo _/json/_ y código _201_ (recurso creado). Confirmado esto, en el then interrogamos el objeto retornado el cual debe tener el mismo nombre que le pasamos y el campo _completed_ en _false_. 
+
