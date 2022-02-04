@@ -75,5 +75,6 @@ En el archivo definimos un bloque describe para agrupar las pruebas. Luego en ca
   });
 ```
 
+En este caso se realiza la solicitud al recurso _/todos_ por medio de GET y se espera recibir una respuesta con el _Content-Type_ _/json/_ y respuesta 200. En caso de que así sea, en el bloque _then_ de la promesa de JS interrogamos el body del response para corroborar que tenga la forma del json que esperamos. Vemos que el mismo deberá ser un array de objetos cuyo campos sean _name_ de tipo _String_ y _completed_ de tipo _Boolean_.
 
 
