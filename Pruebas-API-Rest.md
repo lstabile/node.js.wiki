@@ -30,7 +30,7 @@ lulu:api-tdd lstabile $ npm install -D jest supertest
 Finalmente agregamos al archivo _package.json_, dentro de script la siguiente línea, de modo que cada vez que el código cambie, las pruebas se ejecuten (_--watchall_). 
 
 ```js
-    "test": "jest --watchall"
+    "test": "jest --watchAll"
 ```
 
 Luego si en consola ejecutamos _npm test_ veremos que se ejecuta aunque obviamente no encuentra ningún _test_ porque todavía no hemos escrito ninguno. 
