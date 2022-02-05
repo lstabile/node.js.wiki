@@ -140,3 +140,7 @@ Luego, en nuestra última prueba chequeamos que cuando le pasemos en un post, el
       .expect(422);
   });
 ```
+
+Una vez implementados las pruebas, pasamos a implementar el sistema.
+
+
