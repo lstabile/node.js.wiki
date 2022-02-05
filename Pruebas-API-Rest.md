@@ -80,30 +80,30 @@ En este caso se realiza la solicitud al recurso _/todos_ por medio de GET y se e
 En el segundo caso de prueba consultamos por un id específico por lo que no debemos el objeto en sí (no contenido en un array como arriba).
 
 ```js
-  it('GET /todos/id --> specific todo by Id', () => {
-    return supertest(app)
-      .get('/todos/1')
-      .expect('Content-Type', /json/)
-      .expect(200)
-      .then(response => {
-        expect(response.body).toEquals(
-          expect.objectContaining({
-            name: expect.any(String),
-            completed: expect.any(Boolean)
-        })
-      )
-    })
-  });
+    it('GET /todos/id --> specific todo by Id', () => {
+        return supertest(app)
+            .get('/todos/1')
+            .expect('Content-Type', /json/)
+            .expect(200)
+            .then(response => {
+                expect(response.body).toEquals(
+                    expect.objectContaining({
+                        name: expect.any(String),
+                        completed: expect.any(Boolean)
+                    })
+                )
+            })
+    });
 ```
 
 En el siguiente caso, al pasarle un id no válido esperamos que nos devuelva 404, not found. 
 
 ```js
-  it('GET /todos/id --> 404 if not found', () => {
-      return supertest(app)
-        .get('/todos/9999')
-        .expect(404)
-  });
+    it('GET /todos/id --> 404 if not found', () => {
+        return supertest(app)
+            .get('/todos/9999')
+            .expect(404)
+    });
 ```
 
 Para el caso del Create, debería devolver el objeto creado.
