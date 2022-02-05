@@ -33,7 +33,7 @@ Finalmente agregamos al archivo _package.json_, dentro de script la siguiente l�
     "test": "jest --watchall"
 ```
 
-Luego si de consola ejecutamos _npm test_ veremos que se ejecuta aunque obviamente no encuentra ningún _test_ porque todavía no hemos escrito ninguno. 
+Luego si en consola ejecutamos _npm test_ veremos que se ejecuta aunque obviamente no encuentra ningún _test_ porque todavía no hemos escrito ninguno. 
 
 A continuación creamos un archivo que llamamos _app.test.js_ en el directorio de _app.js_ en donde definiremos un conjunto de casos de pruebas que definirán la api que desarrollaremos a posteriori. En particular veremos un ejemplo de ua _API_ de una lista de tareas pendientes (todo list). Por medio de la misma habilitamos las operaciones _CRUD_. 
 
