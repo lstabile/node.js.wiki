@@ -57,22 +57,22 @@ describe('Todos API', () => {
 En el archivo definimos un bloque describe para agrupar las pruebas. Luego en cada una de las invocaciones _it_ recibe como parámetro la _descripción_ y el _callback_ a ejecutar la prueba. Las de arriba podría ser un punta pie inicial para el proceso TDD sencillo de una TODO List API aunque faltaría también un ejemplo para _Update_ y _Delete_. Veremos cada una a continuación:
 
 ```js
-  it('GET /todos --> array todos', () => {
-    return supertest(app)
-      .get('/todos')
-      .expect('Content-Type', /json/)
-      .expect(200)
-      .then(response => {
-        expect(response.body).toEquals(
-          expect.arrayContaining([
-            expect.objectContaining({
-              name: expect.any(String),
-              completed: expect.any(Boolean)
+    it('GET /todos --> array todos', () => {
+        return supertest(app)
+            .get('/todos')
+            .expect('Content-Type', /json/)
+            .expect(200)
+            .then(response => {
+                expect(response.body).toEquals(
+                    expect.arrayContaining([
+                        expect.objectContaining({
+                            name: expect.any(String),
+                            completed: expect.any(Boolean)
+                        })
+                    ])
+                )
             })
-          ]);
-        )
-      })
-  });
+    });
 ```
 
 En este caso se realiza la solicitud al recurso _/todos_ por medio de GET y se espera recibir una respuesta con el _Content-Type_ _/json/_ y respuesta 200. En caso de que así sea, en el bloque _then_ de la promesa de JS interrogamos el body del response para corroborar que tenga la forma del json que esperamos. Vemos que el mismo deberá ser un array de objetos cuyo campos sean _name_ de tipo _String_ y _completed_ de tipo _Boolean_.
@@ -90,7 +90,7 @@ En el segundo caso de prueba consultamos por un id específico por lo que no deb
           expect.objectContaining({
             name: expect.any(String),
             completed: expect.any(Boolean)
-        });
+        })
       )
     })
   });
@@ -109,21 +109,23 @@ En el siguiente caso, al pasarle un id no válido esperamos que nos devuelva 404
 Para el caso del Create, debería devolver el objeto creado.
 
 ```js
-  it('POST /todos --> created todo', () => {
-    return supertest(app)
-      .post(/todos)
-      .send({
-        name: 'ir al supermercado'
-      })
-      .expect('Content-Type', /json/)
-      .expect(201)
-      .then(response => {
-        expect(response.body).toEquals(
-          expect.objectContaining({
-            name: 'ir al supermercado',
-            completed: false
-        });
-  });
+    it('POST /todos --> created todo', () => {
+        return supertest(app)
+            .post('/todos')
+            .send({
+                name: 'ir al supermercado'
+            })
+            .expect('Content-Type', /json/)
+            .expect(201)
+            .then(response => {
+                expect(response.body).toEquals(
+                    expect.objectContaining({
+                        name: 'ir al supermercado',
+                        completed: false
+                    })
+                )
+            });
+    });
 ```
 
 En primer lugar, por tratarse de una solicitud _POST_, por medio de _send_ enviamos en body de la misma la cual contiene el objeto a crearse, el cual por defecto debería estar como no completado. Debemos esperar que del lado del servidor nos devuelva un _Content-Type_ de tipo _/json/_ y código _201_ (recurso creado). Confirmado esto, en el then interrogamos el objeto retornado el cual debe tener el mismo nombre que le pasamos y el campo _completed_ en _false_. 
@@ -131,14 +133,14 @@ En primer lugar, por tratarse de una solicitud _POST_, por medio de _send_ envia
 Luego, en nuestra última prueba chequeamos que cuando le pasemos en un post, el name de tipo int, el mismo devuelva 422. 
 
 ```js
-  it('GET /todos --> validates request body', () => {
-    return supertest(app)
-      .post(/todos)
-      .send({
-        name: 23
-      })
-      .expect(422);
-  });
+    it('GET /todos --> validates request body', () => {
+        return supertest(app)
+            .post('/todos')
+            .send({
+                name: 23
+            })
+            .expect(422);
+    });
 ```
 
 Una vez implementados las pruebas, pasamos a implementar el sistema.
