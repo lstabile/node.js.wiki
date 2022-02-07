@@ -143,6 +143,28 @@ Luego, en nuestra última prueba chequeamos que cuando le pasemos en un post, el
     });
 ```
 
-Una vez implementados las pruebas, pasamos a implementar el sistema.
+Una vez implementados las pruebas, pasamos a implementar el sistema. En primer lugar lo que vamos a hacer es definir un _route_ para el recurso _todos_ por lo que dentro del directorio _routes_ creamos un archivo _todos.json_ con el siguiente código que por ahora es exactamente igual a _users.js_.
 
+```js
+var express = require('express');
+var router = express.Router();
 
+/* GET users listing. */
+router.get('/', function(req, res, next) {
+  res.send('respond with a resource');
+});
+
+module.exports = router;
+```
+
+En el archivo _app.js_ registramos el _route_ _todos_ por medio de: 
+
+```js
+...
+var todosRouter = require('./routes/todos');
+...
+
+...
+app.use('todos', todosRouter);
+...
+```
