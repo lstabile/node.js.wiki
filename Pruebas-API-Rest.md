@@ -185,3 +185,50 @@ module.exports = router;
 
 En este caso, al agregar el array y devolver el _GET_ de _/todos_ _res.json_ estamos enviando Content-Type formato JSON y el array tal cual como lo require el primer test.
 
+A continuación mostramos el código al realizar un _GET_ a un recurso _todos_ por id:
+
+```js
+var createError = require('http-errors');
+...
+router.get('/:id', function (req, res, next) {
+    const foundTodo = todos.find((todo) => todo.id === Number(req.params.id));
+    
+    if (!foundTodo) { 
+        return next(createError(404, 'Not Found '));
+    }
+
+    res.json(foundTodo);
+});
+```
+
+Para manejar los errores http instalamos el paquete _http-errors_ el cual importamos también con el nombre _createError_. La instalación la realizamos por medio de _npm install_ tal como mostramos abajo.
+
+```console
+lulu:api-tdd lstabile$ install http-errors
+```
+
+Finalmente agregamos la implementación de _POST_ recurso _/todos_
+
+```js
+router.post('/', function (req, res, next) {
+    const { body } = req;
+
+    if (typeof body.name !== 'string') { 
+        return next(createError(422, 'Validation error'));
+    }
+
+    const newTodo = {
+        id: todos.length + 1,
+        name: body.name,
+        completed: false
+    };
+
+    todos.push(newTodo);
+
+    return res.status(201).json(newTodo);
+})
+```
+
+Una vez pasado los test, los cuales están corriendo con _npm test_, podemos levantar el servidor con _npm start_ e invocarlos utilizando por ejemplo insomnia. 
+
+* Fuente: https://www.youtube.com/watch?v=M44umyYPiuo
