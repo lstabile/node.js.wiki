@@ -149,7 +149,6 @@ Una vez implementados las pruebas, pasamos a implementar el sistema. En primer l
 var express = require('express');
 var router = express.Router();
 
-/* GET users listing. */
 router.get('/', function(req, res, next) {
   res.send('respond with a resource');
 });
@@ -157,7 +156,7 @@ router.get('/', function(req, res, next) {
 module.exports = router;
 ```
 
-En el archivo _app.js_ registramos el _route_ _todos_ por medio de: 
+En el archivo _app.js_ registramos el _route_ _todos_ por medio del código de abajo. Podríamos borrar el registro de _/users_ dado que no lo vamos a usar: 
 
 ```js
 ...
@@ -165,6 +164,24 @@ var todosRouter = require('./routes/todos');
 ...
 
 ...
-app.use('todos', todosRouter);
+app.use('/todos', todosRouter);
 ...
 ```
+
+Volviendo a todos.js, agregamos un array que contendrá los datos de ejemplo a ser devueltos y el siguiente código que explicaremos abajo.
+
+```js
+var express = require('express');
+var router = express.Router();
+
+const todos = [{ id: 1, name: 'Hacer algo', completed: false }];
+
+router.get('/', function (req, res, next) {
+    res.json(todos);
+});
+
+module.exports = router;
+```
+
+En este caso, al agregar el array y devolver el _GET_ de _/todos_ _res.json_ estamos enviando Content-Type formato JSON y el array tal cual como lo require el primer test.
+
