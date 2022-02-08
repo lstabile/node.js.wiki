@@ -8,9 +8,11 @@ Para instalar _supertest_ vamos al directorio del proyecto y ejecutamos el sigui
 lulu:backend lstabile$ npm install supertest --save-dev
 ```
 
-Lo cual debió haber agregado al archivo _package.json_, dentro de la sección devDependencies la entrada de supetest. 
+Lo cual debió haber agregado al archivo _package.json_, dentro de la sección _devDependencies_ la entrada de _supetest_. 
 
-A continuación creamos el directorio api.test y el archivo _BlogPostControllerTest.js_
+A continuación creamos el directorio _api.test_ y el archivo _BlogPostControllerTest.js_
+
+
 
 # En contextos TDD
 
