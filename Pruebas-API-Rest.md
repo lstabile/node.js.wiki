@@ -10,9 +10,19 @@ lulu:backend lstabile$ npm install supertest --save-dev
 
 Lo cual debió haber agregado al archivo _package.json_, dentro de la sección _devDependencies_ la entrada de _supetest_. 
 
-A continuación creamos el directorio _api.test_ y el archivo _BlogPostControllerTest.js_
+A continuación creamos el directorio _api.test_ y el archivo _BlogPostControllerTest.js_, instalamos también _jest_.
 
+```js
+lulu:backend lstabile$ npm install jest --save-dev
+```
 
+y en la sección _scripts_ del archivo _package.json_, la línea test la reemplazamos por la siguiente:
+
+```js
+    "test": "jest --watchAll"
+```
+
+Volvemos al archivo _BlogPostControllerTest.js_ creado anteriormente y comenzamos a escribir los tests.
 
 # En contextos TDD
 
