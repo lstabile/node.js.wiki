@@ -54,7 +54,7 @@ A continuación creamos un archivo que llamamos _app.test.js_ en el directorio d
 
 ```js
 const supertest = require('supertest');
-const app = require('./app')
+const app = require('./app');
 
 describe('Todos API', () => {
   it('GET /todos --> array todos', () => {});
