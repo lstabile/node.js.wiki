@@ -82,7 +82,7 @@ En el archivo definimos un bloque describe para agrupar las pruebas. Luego en ca
             .expect('Content-Type', /json/)
             .expect(200)
             .then(response => {
-                expect(response.body).toEquals(
+                expect(response.body).toEqual(
                     expect.arrayContaining([
                         expect.objectContaining({
                             name: expect.any(String),
@@ -105,7 +105,7 @@ En el segundo caso de prueba consultamos por un id específico por lo que no deb
             .expect('Content-Type', /json/)
             .expect(200)
             .then(response => {
-                expect(response.body).toEquals(
+                expect(response.body).toEqual(
                     expect.objectContaining({
                         name: expect.any(String),
                         completed: expect.any(Boolean)
@@ -137,7 +137,7 @@ Para el caso del Create, debería devolver el objeto creado.
             .expect('Content-Type', /json/)
             .expect(201)
             .then(response => {
-                expect(response.body).toEquals(
+                expect(response.body).toEqual(
                     expect.objectContaining({
                         name: 'ir al supermercado',
                         completed: false
