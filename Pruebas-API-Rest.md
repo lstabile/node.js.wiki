@@ -16,15 +16,42 @@ A continuación creamos el directorio _api.test_ y el archivo _BlogPostControlle
 lulu:backend lstabile$ npm install jest --save-dev
 ```
 
-y en la sección _scripts_ del archivo _package.json_, la línea test la reemplazamos por la siguiente:
+Dado que en el proyecto del BlogPost venimos trabajando con **ECMAScript Modules** (definido por _"type": "module"_ en le _package.json_) no podemos usar directamente jest tal dado que la versión que está todavía disponible el soporte para modulos esta en fase experimental. Por esta razón, en la sección _scripts_ del archivo _package.json_, la línea test la reemplazamos por la siguiente:
 
 ```js
-    "test": "jest --watchAll"
+    "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js --detectOpenHandles"
 ```
 
 Volvemos al archivo _BlogPostController.test.js_ creado anteriormente y comenzamos a escribir los tests.
 
 ```js
+import supertest from 'supertest';
+
+import {
+    Index
+} from '../Index.js';
+
+
+let app = Index.app;
+describe('Blog API', () => {
+    it('GET /api/v1/blogpost --> array blogpost', () => {
+        return supertest(app)
+            .get('/api/v1/blogpost')
+            .expect('Content-Type', /json/)
+            .expect(200)
+            .then(response => {
+                expect(response.body).toEqual(
+                    expect.objectContaining({
+                        blogPosts: expect.any(Array),
+                        entries_per_page: expect.any(Number),
+                        page: expect.any(Number),
+                        total_results: expect.any(Number),
+                        filters: expect.any(Object)
+                    })
+                );
+            });
+    });
+});
 
 ```
 
