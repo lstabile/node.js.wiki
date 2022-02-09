@@ -22,6 +22,8 @@ Dado que en el proyecto del BlogPost venimos trabajando con **ECMAScript Modules
     "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js --detectOpenHandles"
 ```
 
+Por más información dirigirse a: [https://jestjs.io/docs/ecmascript-modules](https://jestjs.io/docs/ecmascript-modules)
+
 Volvemos al archivo _BlogPostController.test.js_ creado anteriormente y comenzamos a escribir los tests.
 
 ```js
