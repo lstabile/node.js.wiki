@@ -53,5 +53,27 @@ describe('Blog API', () => {
                 );
             });
     });
+
+    it('POST /api/v1/blogpost --> Created blogpost', () => {
+        return supertest(app)
+            .post('/api/v1/blogpost')
+            .send({
+                title: 'title2',
+                body: 'body2'
+            })
+            .expect('Content-Type', /json/)
+            .expect(201)
+            .then(response => {
+                expect(response.body).toEqual(
+                    expect.objectContaining({
+                        status: 'success',
+                        blogPost: expect.objectContaining({
+                            title: 'title2',
+                            body: 'body2'
+                        })
+                    })
+                );
+            });
+    });
 });
 ```
