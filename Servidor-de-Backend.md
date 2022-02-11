@@ -676,12 +676,16 @@ const BlogPostSchema = new Schema({
     body: String
 });
 
+BlogPostSchema.index({ title: 'text' });
+
 const BlogPost = mongoose.model('BlogPost', BlogPostSchema);
 
 export default BlogPost;
 ```
 
-Definimos el _Schema_ el cual va a estar compuesto de dos campos, _title_ y _body_. Aparte del tipo declaramos que el campo _title_ es requerido y es índice. Un _Schema_ representa como una colección debería verse. Cada documento de la colección debería tener un campo definido en el esquema. Luego, por medio de _mongoose.model_ accedemos a la base de datos donde el primer parámetro es el nombre singular de la colección por lo que nuestra colección se va a llamar _BlogPosts_. Luego exportamos la variable _BlogPost_ de modo que cuando otros archivos necesiten esta variable puedan importarlos. Solo podemos exportar una variable por archivo.
+Definimos el _Schema_ el cual va a estar compuesto de dos campos, _title_ y _body_. Aparte del tipo declaramos que el campo _title_ es requerido y es índice. Un _Schema_ representa como una colección debería verse. Además definimos un indice de tipo _text_ en _'title'_ para poder realizar búsquedas con $text com veremos más adelante. 
+
+Cada documento de la colección debería tener un campo definido en el esquema. Luego, por medio de _mongoose.model_ accedemos a la base de datos donde el primer parámetro es el nombre singular de la colección por lo que nuestra colección se va a llamar _BlogPosts_. Luego exportamos la variable _BlogPost_ de modo que cuando otros archivos necesiten esta variable puedan importarlos. Solo podemos exportar una variable por archivo.
 
 ### Modificando _BlogPostDao_ para acceder a _MongoDB_ por medio de _mongoose_
 
@@ -721,7 +725,9 @@ Habiendo establecido la conexión con _MongoDB_ por medio de _mongoose_, a conti
         if (filters) {
             if ('title' in filters) {
                 query = {
-                    title: filters.title
+                    $text: {
+                        $search: filters.title
+                    }
                 };
             }
         }
