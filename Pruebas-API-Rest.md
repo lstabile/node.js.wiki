@@ -35,45 +35,225 @@ import {
 
 
 let app = Index.app;
-describe('Blog API', () => {
-    it('GET /api/v1/blogpost --> array blogpost', () => {
-        return supertest(app)
-            .get('/api/v1/blogpost')
-            .expect('Content-Type', /json/)
-            .expect(200)
-            .then(response => {
-                expect(response.body).toEqual(
-                    expect.objectContaining({
-                        blogPosts: expect.any(Array),
-                        entries_per_page: expect.any(Number),
-                        page: expect.any(Number),
-                        total_results: expect.any(Number),
-                        filters: expect.any(Object)
-                    })
-                );
-            });
-    });
 
-    it('POST /api/v1/blogpost --> Created blogpost', () => {
-        return supertest(app)
+describe('Blog API', () => {
+    it('POST /api/v1/blogpost --> Blogpost creado',
+        async function () {
+
+        const response = await supertest(app)
             .post('/api/v1/blogpost')
             .send({
-                title: 'title2',
-                body: 'body2'
+                title: 'Titulo de ejemplo',
+                body: 'Cuerpo de ejemplo'
+        });
+
+        expect(response.headers['content-type']).toMatch(/json/);
+        expect(response.status).toEqual(201);
+        expect(response.body).toEqual(
+            expect.objectContaining({
+                status: 'success',
+                blogPost: expect.objectContaining({
+                    title: 'Titulo de ejemplo',
+                    body: 'Cuerpo de ejemplo'
+                })
             })
-            .expect('Content-Type', /json/)
-            .expect(201)
-            .then(response => {
-                expect(response.body).toEqual(
+        );
+    });
+
+    it('GET /api/v1/blogpost --> Objeto para paginar con array de blogpost',
+        async function () {
+
+        const response = await supertest(app)
+            .get('/api/v1/blogpost');
+
+        expect(response.headers['content-type']).toMatch(/json/);
+        expect(response.status).toEqual(200);
+        expect(response.body).toEqual(
+            expect.objectContaining({
+                blogPosts: expect.arrayContaining([
                     expect.objectContaining({
-                        status: 'success',
-                        blogPost: expect.objectContaining({
-                            title: 'title2',
-                            body: 'body2'
-                        })
+                        title: expect.any(String),
+                        body: expect.any(String)
                     })
-                );
+                ]),
+                entries_per_page: expect.any(Number),
+                page: expect.any(Number),
+                total_results: expect.any(Number),
+                filters: expect.any(Object)
+            })
+        );
+    });
+
+    it('GET /api/v1/blogpost --> Objeto para paginar con array de blogpost conteniendo el recientemente creado BlogPost',
+        async function () {
+            const response = await supertest(app)
+                .get('/api/v1/blogpost?title=titulo');
+
+            expect(response.headers['content-type']).toMatch(/json/);
+            expect(response.status).toEqual(200);
+            expect(response.body).toEqual(
+                expect.objectContaining({
+                    blogPosts: expect.arrayContaining([
+                        expect.objectContaining({
+                            title: expect.any(String),
+                            body: expect.any(String)
+                        })
+                    ]),
+                    entries_per_page: expect.any(Number),
+                    page: expect.any(Number),
+                    total_results: expect.any(Number),
+                    filters: expect.any(Object)
+                })
+            );
+    });
+
+    it('GET /api/v1/blogpost --> Objeto para paginar con array de blogpost vacio',
+        async function () {
+        const response = await supertest(app)
+            .get('/api/v1/blogpost?title=cualquiercosa');
+
+        expect(response.headers['content-type']).toMatch(/json/);
+        expect(response.status).toEqual(200);
+        expect(response.body).toEqual(
+            expect.objectContaining({
+                blogPosts: [],
+                entries_per_page: expect.any(Number),
+                page: 0,
+                total_results: 0,
+                filters: expect.any(Object)
+            })
+        );
+    });
+
+    it('GET /api/v1/blogpost/id --> BlogPost con el id especificado',
+        async function () {
+
+            let response = await supertest(app)
+                .get('/api/v1/blogpost?title=titulo')
+                .set('Accept', 'application/json');
+
+            expect(response.headers['content-type']).toMatch(/json/);
+            expect(response.status).toEqual(200);
+            expect(response.body).toEqual(
+                expect.objectContaining({
+                    blogPosts: expect.arrayContaining([
+                        expect.objectContaining({
+                            title: expect.any(String),
+                            body: expect.any(String)
+                        })
+                    ]),
+                    entries_per_page: expect.any(Number),
+                    page: expect.any(Number),
+                    total_results: expect.any(Number),
+                    filters: expect.any(Object)
+                })
+            );
+
+            const blogPostId = response.body.blogPosts[0]._id;
+
+            response = await supertest(app)
+                .get('/api/v1/blogpost' + '/' + blogPostId);
+
+            expect(response.headers['content-type']).toMatch(/json/);
+            expect(response.status).toEqual(200);
+            expect(response.body).toEqual(
+                expect.objectContaining({
+                    _id: blogPostId
+                })
+            );
+        });
+
+    it('GET /api/v1/blogpost/id --> 404, ID not found',
+        async function () {
+
+        const response = await supertest(app)
+            .get('/api/v1/blogpost/1');
+
+        expect(response.headers['content-type']).toMatch(/json/);
+        expect(response.status).toEqual(404);
+    });
+
+    it('PUT /api/v1/blogpost --> BlogPost modificado',
+        async function () {
+
+        let response = await supertest(app)
+            .get('/api/v1/blogpost?title=titulo')
+            .set('Accept', 'application/json');
+
+        expect(response.headers['content-type']).toMatch(/json/);
+        expect(response.status).toEqual(200);
+        expect(response.body).toEqual(
+            expect.objectContaining({
+                blogPosts: expect.arrayContaining([
+                    expect.objectContaining({
+                        title: expect.any(String),
+                        body: expect.any(String)
+                    })
+                ]),
+                entries_per_page: expect.any(Number),
+                page: expect.any(Number),
+                total_results: expect.any(Number),
+                filters: expect.any(Object)
+            })
+        );
+
+        const blogPostId = response.body.blogPosts[0]._id;
+
+        response = await supertest(app)
+            .put('/api/v1/blogpost')
+            .send({
+                _id: blogPostId,
+                title: 'Titulo Modificado'
             });
+
+        expect(response.headers['content-type']).toMatch(/json/);
+        expect(response.status).toEqual(200);
+        expect(response.body).toEqual(
+            expect.objectContaining({
+                status: 'success'
+            })
+        );
+    });
+
+    it('DELETE /api/v1/blogpost --> Objeto con status: success',
+        async function () {
+
+        let response = await supertest(app)
+            .get('/api/v1/blogpost?title=Modificado')
+            .set('Accept', 'application/json');
+
+        expect(response.headers['content-type']).toMatch(/json/);
+        expect(response.status).toEqual(200);
+        expect(response.body).toEqual(
+            expect.objectContaining({
+                blogPosts: expect.arrayContaining([
+                    expect.objectContaining({
+                        title: expect.any(String),
+                        body: expect.any(String)
+                    })
+                ]),
+                entries_per_page: expect.any(Number),
+                page: expect.any(Number),
+                total_results: expect.any(Number),
+                filters: expect.any(Object)
+            })
+        );
+
+        const blogPostId = response.body.blogPosts[0]._id;
+
+        response = await supertest(app)
+            .delete('/api/v1/blogpost')
+            .send({
+                _id: blogPostId
+            });
+
+        expect(response.headers['content-type']).toMatch(/json/);
+        expect(response.status).toEqual(200);
+        expect(response.body).toEqual(
+            expect.objectContaining({
+                status: 'success'
+            })
+        );
     });
 });
 ```
