@@ -70,3 +70,9 @@ describe('Blog API', () => {
     });
 });
 ```
+
+En primer lugar probaremos crear un _BlogPost_ por medio de _POST_; como resultado deberá devolver el _BlogPost_ recién creado. A continuación probamos obtener información por medio de _GET_. El primero deberá devolver todos los _BlogPost_ almacenados (al recibir el  filtro vacío) de así como uno que filtre por título que devuelva el recientemente creado. Luego otro que recibirá un título que no existe y por ende deberá devolver vacío. 
+
+A continuación dos _GET_ más que solicitan el recurso por id; uno que exista (el recientemente creado) y otro que no exista. Para finalizar probamos una modificación con _PUT_ y una eliminación con _DELETE_. 
+
+
