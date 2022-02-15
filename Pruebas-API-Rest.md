@@ -138,6 +138,8 @@ Al igual que antes, por medio de supertest(app) invocamos _GET_ al recurso _/api
 
 ## Prueba 3 - Obtener listado de _blogPost_ con filtro
 
+En esta prueba le pasamos como parámetro al _GET_ _title=titulo_ con el objetivo de que nos devuelva el _BlogPost_ creado en la _Prueba 1_. 
+
 ```js
     it('GET /api/v1/blogpost --> Objeto para paginar con array de blogpost conteniendo el recientemente creado BlogPost',
         async function () {
@@ -162,3 +164,31 @@ Al igual que antes, por medio de supertest(app) invocamos _GET_ al recurso _/api
             );
     });
 ```
+
+## Prueba 4 - Obtener listado de _blogPost_ con filtro (2)
+
+En esta prueba le pasamos como filtro _title=cualquiercosa_ con el objetivo de que devuelva la colección blogPosts vacío. 
+
+```js
+    it('GET /api/v1/blogpost --> Objeto para paginar con array de blogpost vacio',
+        async function () {
+        const response = await supertest(app)
+            .get('/api/v1/blogpost?title=cualquiercosa');
+
+        expect(response.headers['content-type']).toMatch(/json/);
+        expect(response.status).toEqual(200);
+        expect(response.body).toEqual(
+            expect.objectContaining({
+                blogPosts: [],
+                entries_per_page: expect.any(Number),
+                page: 0,
+                total_results: 0,
+                filters: expect.any(Object)
+            })
+        );
+    });
+```
+
+## Prueba 5 - Obtener _blogPost_ por Id
+
+
