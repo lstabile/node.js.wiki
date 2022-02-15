@@ -796,4 +796,17 @@ Por medio del parámetro { new: true }, la función findByIdAndUpdate devolverá
     }
 ```
 
+## Agregando consulta al recurso por id _/api/v1/blogpost/id_.
 
+Para agregar la consulta al recurso por id, en primer lugar debemos, siguiendo un enfoque buttonUp, agregar en BlogPostDao la operación _getBlogPostById_ tal como mostramos a continuación:
+
+```js
+    static async getBlogPostById(blogPostId) { 
+        const blogPostResponse = await BlogPost
+            .findById(blogPostId);
+        
+        console.log(`Se obtuvo por ID el BlogPost: ${blogPostResponse}`);
+
+        return blogPostResponse;
+    }
+```
