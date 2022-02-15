@@ -545,6 +545,15 @@ El último método a agregar al controlador es _apiDeleteBlogPost_ cuyo código 
 Al igual que antes obtenemos la información del _body_ del _request_ e invocamos el correspondiente método en la clase de acceso a datos. Solo resta agregar los métodos en esta clase (_BlogPostDao_). Editamos el archivo BlogPostDao.js y agregamos los siguiente métodos:
 
 ```js
+    static async getBlogPostById(blogPostId) { 
+        const blogPostResponse = await BlogPost
+            .findById(blogPostId);
+        
+        console.log(`Se obtuvo por ID el BlogPost: ${blogPostResponse}`);
+
+        return blogPostResponse;
+    }
+
     static async addBlogPost(blogPost, date) {
         try {
             const blogPostDoc = {
@@ -595,7 +604,7 @@ Al igual que antes obtenemos la información del _body_ del _request_ e invocamo
     }
 ```
 
-En primer lugar para el método _addBlogPost_ creamos un documento donde almacenamos la información y luego lo agregamos a la colección _BlogPosts_ con _insertOne_. Para el caso de _updateBlogPost_ y _deleteBlogPost_, para hacer referencia a los identificadores de la colecciones hacemos uso de _BlogPostDao.ObjectId(blogPostId)_. Cuando invocamos _blogPosts.updateOne_ indicamos en el primer parámetro el criterio que tiene que cumplir el objeto que queremos actualizar y en el segundo el dato a cambiar. Hacemos algo similar con _blogPosts.deleteOne_, salvo que en este caso el segundo parámetro no tiene sentido.
+En primer lugar para el método _getBlogPostById_, con el id recibido como parámetro invocamos _findById_. Para _addBlogPost_ creamos un documento donde almacenamos la información y luego lo agregamos a la colección _BlogPosts_ con _insertOne_. Para el caso de _updateBlogPost_ y _deleteBlogPost_, para hacer referencia a los identificadores de la colecciones hacemos uso de _BlogPostDao.ObjectId(blogPostId)_. Cuando invocamos _blogPosts.updateOne_ indicamos en el primer parámetro el criterio que tiene que cumplir el objeto que queremos actualizar y en el segundo el dato a cambiar. Hacemos algo similar con _blogPosts.deleteOne_, salvo que en este caso el segundo parámetro no tiene sentido.
 
 ### Definiendo el esquema del documento _BlogPost_ con _mongoose_
 
