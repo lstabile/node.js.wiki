@@ -135,3 +135,30 @@ Al igual que antes, por medio de supertest(app) invocamos _GET_ al recurso _/api
         );
     });
 ```
+
+## Prueba 3 - Obtener listado de _blogPost_ con filtro
+
+```js
+    it('GET /api/v1/blogpost --> Objeto para paginar con array de blogpost conteniendo el recientemente creado BlogPost',
+        async function () {
+            const response = await supertest(app)
+                .get('/api/v1/blogpost?title=titulo');
+
+            expect(response.headers['content-type']).toMatch(/json/);
+            expect(response.status).toEqual(200);
+            expect(response.body).toEqual(
+                expect.objectContaining({
+                    blogPosts: expect.arrayContaining([
+                        expect.objectContaining({
+                            title: expect.any(String),
+                            body: expect.any(String)
+                        })
+                    ]),
+                    entries_per_page: expect.any(Number),
+                    page: expect.any(Number),
+                    total_results: expect.any(Number),
+                    filters: expect.any(Object)
+                })
+            );
+    });
+```
