@@ -191,4 +191,151 @@ En esta prueba le pasamos como filtro _title=cualquiercosa_ con el objetivo de q
 
 ## Prueba 5 - Obtener _blogPost_ por Id
 
+El objetivo de esta prueba es obtener el _blogPost_ que tenga el id especificado en la url. Lo que hacemos entonces es en primer lugar, por medio de la consulta de filtros, obtener el id de uno y luego consultar por el recurso en cuestión. Finalmente chequeamos que efectivamente sea el _blogPost_ que consultamos por lo que chequeamos el id.
 
+```js
+    it('GET /api/v1/blogpost/id --> BlogPost con el id especificado',
+        async function () {
+
+            let response = await supertest(app)
+                .get('/api/v1/blogpost?title=titulo')
+                .set('Accept', 'application/json');
+
+            expect(response.headers['content-type']).toMatch(/json/);
+            expect(response.status).toEqual(200);
+            expect(response.body).toEqual(
+                expect.objectContaining({
+                    blogPosts: expect.arrayContaining([
+                        expect.objectContaining({
+                            title: expect.any(String),
+                            body: expect.any(String)
+                        })
+                    ]),
+                    entries_per_page: expect.any(Number),
+                    page: expect.any(Number),
+                    total_results: expect.any(Number),
+                    filters: expect.any(Object)
+                })
+            );
+
+            const blogPostId = response.body.blogPosts[0]._id;
+
+            response = await supertest(app)
+                .get('/api/v1/blogpost' + '/' + blogPostId);
+
+            expect(response.headers['content-type']).toMatch(/json/);
+            expect(response.status).toEqual(200);
+            expect(response.body).toEqual(
+                expect.objectContaining({
+                    _id: blogPostId
+                })
+            );
+        });
+```
+
+## Prueba 6 - Obtener _blogPost_ por Id (2)
+
+El objetivo de esa prueba es chequear que efectivamente la api devuelva 404 cuando le pasamos un id que no está en el sistema.
+
+```js
+    it('GET /api/v1/blogpost/id --> 404, ID not found',
+        async function () {
+
+        const response = await supertest(app)
+            .get('/api/v1/blogpost/1');
+
+        expect(response.headers['content-type']).toMatch(/json/);
+        expect(response.status).toEqual(404);
+    });
+```
+
+## Prueba 7 - Modificar _blogPost_ por Id
+
+```js
+    it('PUT /api/v1/blogpost --> BlogPost modificado',
+        async function () {
+
+        let response = await supertest(app)
+            .get('/api/v1/blogpost?title=titulo')
+            .set('Accept', 'application/json');
+
+        expect(response.headers['content-type']).toMatch(/json/);
+        expect(response.status).toEqual(200);
+        expect(response.body).toEqual(
+            expect.objectContaining({
+                blogPosts: expect.arrayContaining([
+                    expect.objectContaining({
+                        title: expect.any(String),
+                        body: expect.any(String)
+                    })
+                ]),
+                entries_per_page: expect.any(Number),
+                page: expect.any(Number),
+                total_results: expect.any(Number),
+                filters: expect.any(Object)
+            })
+        );
+
+        const blogPostId = response.body.blogPosts[0]._id;
+
+        response = await supertest(app)
+            .put('/api/v1/blogpost')
+            .send({
+                _id: blogPostId,
+                title: 'Titulo Modificado'
+            });
+
+        expect(response.headers['content-type']).toMatch(/json/);
+        expect(response.status).toEqual(200);
+        expect(response.body).toEqual(
+            expect.objectContaining({
+                status: 'success'
+            })
+        );
+    });
+```
+
+## Prueba 8 - Eliminar _blogPost_ por Id
+
+```js
+    it('DELETE /api/v1/blogpost --> Objeto con status: success',
+        async function () {
+
+        let response = await supertest(app)
+            .get('/api/v1/blogpost?title=Modificado')
+            .set('Accept', 'application/json');
+
+        expect(response.headers['content-type']).toMatch(/json/);
+        expect(response.status).toEqual(200);
+        expect(response.body).toEqual(
+            expect.objectContaining({
+                blogPosts: expect.arrayContaining([
+                    expect.objectContaining({
+                        title: expect.any(String),
+                        body: expect.any(String)
+                    })
+                ]),
+                entries_per_page: expect.any(Number),
+                page: expect.any(Number),
+                total_results: expect.any(Number),
+                filters: expect.any(Object)
+            })
+        );
+
+        const blogPostId = response.body.blogPosts[0]._id;
+
+        response = await supertest(app)
+            .delete('/api/v1/blogpost')
+            .send({
+                _id: blogPostId
+            });
+
+        expect(response.headers['content-type']).toMatch(/json/);
+        expect(response.status).toEqual(200);
+        expect(response.body).toEqual(
+            expect.objectContaining({
+                status: 'success'
+            })
+        );
+    });
+```
