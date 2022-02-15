@@ -251,6 +251,8 @@ El objetivo de esa prueba es chequear que efectivamente la api devuelva 404 cuan
 
 ## Prueba 7 - Modificar _blogPost_ por Id
 
+El objetivo de esta prueba es modificar el objeto creado en la Prueba 1. Lo que hacemos es consultarlo por el título y luego invocamos _PUT_ al recurso _/api/v1/blogpost_ con el _Id_ obtenido anteriormente. 
+
 ```js
     it('PUT /api/v1/blogpost --> BlogPost modificado',
         async function () {
@@ -296,6 +298,8 @@ El objetivo de esa prueba es chequear que efectivamente la api devuelva 404 cuan
 ```
 
 ## Prueba 8 - Eliminar _blogPost_ por Id
+
+Finalmente el objetivo de esta prueba es eliminar el _blogPost_ creado inicialmente. Para eso obtenemos el identificador consultando por el título modificado en la Prueba 7. Con ese _id_ enviamos _DELETE_ al recurso _/api/v1/blogpost_. 
 
 ```js
     it('DELETE /api/v1/blogpost --> Objeto con status: success',
