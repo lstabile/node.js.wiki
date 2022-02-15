@@ -24,6 +24,8 @@ Dado que en el proyecto del BlogPost venimos trabajando con **ECMAScript Modules
 
 Por más información dirigirse a: [https://jestjs.io/docs/ecmascript-modules](https://jestjs.io/docs/ecmascript-modules)
 
+# Set de pruebas
+
 Volvemos al archivo _BlogPostController.test.js_ creado anteriormente y comenzamos a escribir los tests. Tomamos como referencia [https://github.com/visionmedia/supertest](https://github.com/visionmedia/supertest), utilizando async/await. En primer lugar importamos las dependencias _supertest_ e _Index_. Dentro de describe incorporamos el set de pruebas que estará formado por los siguientes métodos:
 
 ```js
@@ -75,4 +77,31 @@ En primer lugar probaremos crear un _BlogPost_ por medio de _POST_; como resulta
 
 A continuación dos _GET_ más que solicitan el recurso por id; uno que exista (el recientemente creado) y otro que no exista. Para finalizar probamos una modificación con _PUT_ y una eliminación con _DELETE_. 
 
+## Prueba 1 - Crear un _blogPost_
 
+En primer lugar, por medio de _supertest(app)_ enviamos un _POST_  al recurso _/api/v1/blogpost_ y utilizando _send_ enviamos el contenido obligatorio del _BlogPost_. La invocación la realizamos con _await_ y almacenamos el resultado en la constante _response_ que luego analizamos con expect si cumple lo esperado. En primer lugar chequeamos que devuelva un _JSON_, y el código _HTTP_ de respuesta es 201. Luego chequeamos los atributos title y body del objeto que devuelve para verificar que efectivamente sea el que creamos. También chequeamos que el atributo _id exista de forma de asegurarnos que la misma se guardó en la base de datos. 
+
+```js
+    it('POST /api/v1/blogpost --> Blogpost creado',
+        async function () {
+        const response = await supertest(app)
+            .post('/api/v1/blogpost')
+            .send({
+                title: 'Titulo de ejemplo',
+                body: 'Cuerpo de ejemplo'
+        });
+
+        expect(response.headers['content-type']).toMatch(/json/);
+        expect(response.status).toEqual(201);
+        expect(response.body).toEqual(
+            expect.objectContaining({
+                status: 'success',
+                blogPost: expect.objectContaining({
+                    _id: expect.any(String),
+                    title: 'Titulo de ejemplo',
+                    body: 'Cuerpo de ejemplo'
+                })
+            })
+        );
+    });
+```
