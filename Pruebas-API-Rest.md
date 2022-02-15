@@ -105,3 +105,33 @@ En primer lugar, por medio de _supertest(app)_ enviamos un _POST_  al recurso _/
         );
     });
 ```
+
+## Prueba 2 - Obtener listado de _blogPost_ sin filtro
+
+Al igual que antes, por medio de supertest(app) invocamos _GET_ al recurso _/api/v1/blogpost_. A continuación chequeamos que lo devuelto sea un json, que el código haya sido 200 y que el objeto devuelto sea una estructura paginable con la colección blogPosts, información referente al paginado (entries_per_page, page, total_results) y los filtros que se aplicaron para obtener ese resultado.
+
+```js
+    it('GET /api/v1/blogpost --> Objeto para paginar con array de blogpost',
+        async function () {
+
+        const response = await supertest(app)
+            .get('/api/v1/blogpost');
+
+        expect(response.headers['content-type']).toMatch(/json/);
+        expect(response.status).toEqual(200);
+        expect(response.body).toEqual(
+            expect.objectContaining({
+                blogPosts: expect.arrayContaining([
+                    expect.objectContaining({
+                        title: expect.any(String),
+                        body: expect.any(String)
+                    })
+                ]),
+                entries_per_page: expect.any(Number),
+                page: expect.any(Number),
+                total_results: expect.any(Number),
+                filters: expect.any(Object)
+            })
+        );
+    });
+```
