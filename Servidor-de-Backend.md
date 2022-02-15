@@ -798,7 +798,7 @@ Por medio del parámetro { new: true }, la función findByIdAndUpdate devolverá
 
 ## Agregando consulta al recurso por id _/api/v1/blogpost/id_.
 
-Para agregar la consulta al recurso por id, en primer lugar debemos, siguiendo un enfoque buttonUp, agregar en BlogPostDao la operación _getBlogPostById_ tal como mostramos a continuación:
+Para agregar la consulta al recurso por id, en primer lugar debemos (siguiendo un enfoque buttonUp) agregar en _BlogPostDao_ la operación _getBlogPostById_ tal como mostramos a continuación:
 
 ```js
     static async getBlogPostById(blogPostId) { 
@@ -808,5 +808,45 @@ Para agregar la consulta al recurso por id, en primer lugar debemos, siguiendo u
         console.log(`Se obtuvo por ID el BlogPost: ${blogPostResponse}`);
 
         return blogPostResponse;
+    }
+```
+
+La misma será invocada desde _BlogPostController_ por lo que debemos agregar la operación _apiGetBlogPostById_ al archivo _BlogPostController.js_:
+
+```js
+    static async apiGetBlogPostById(req, res, next) { 
+        try {
+            const blogPostId = req.params.id;
+
+            console.log(req.params);
+            console.log(blogPostId);
+            const blogPostResponse = await BlogPostDao.getBlogPostById(blogPostId);
+
+            res.status(200).json(blogPostResponse);
+        } catch (e) { 
+            res.status(404).json({
+                status: 'ID not found',
+                message: e.message
+            });
+        }
+    }
+```
+
+Finalmente agregamos la _route_ _'/:id'_ al archivo BlogPostRoute.js quedando como mostramos a continuación:
+
+```js
+    static configRoutes(router) {
+        router
+            .route('/')
+            .get(BlogPostController.apiGetBlogPost)
+            .post(BlogPostController.apiCreateBlogPost)
+            .put(BlogPostController.apiUpdateBlogPost)
+            .delete(BlogPostController.apiDeleteBlogPost);
+
+        router
+            .route('/:id')
+            .get(BlogPostController.apiGetBlogPostById)
+
+        return router;
     }
 ```
